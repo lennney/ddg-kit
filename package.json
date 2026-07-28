@@ -1,0 +1,54 @@
+{
+  "name": "ddg-kit",
+  "version": "0.0.0",
+  "description": "Unofficial Node.js and TypeScript search client for DuckDuckGo.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "MIGRATION.md",
+    "NOTICE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:packed": "node scripts/test-packed-consumers.mjs",
+    "test:matrix": "npm run build && node scripts/test-packed-consumers.mjs 18.17.0 20.20.2 22.23.1",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:packed",
+    "pack:dry-run": "npm pack --dry-run"
+  },
+  "keywords": [
+    "search",
+    "duckduckgo",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "cheerio": "1.0.0",
+    "undici": "6.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.130",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "vitest": "3.2.7"
+  }
+}

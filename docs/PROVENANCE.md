@@ -1,0 +1,40 @@
+# Implementation provenance
+
+`ddg-kit` is a greenfield implementation under Apache-2.0.
+
+## Sources used as behavioral evidence
+
+- the public `duck-duck-scrape@2.2.7` package declarations and runtime behavior
+- the dependent/API census stored under `docs/research`
+- one explicit, single-query DuckDuckGo bootstrap probe on 2026-07-28
+- one explicit, single logical-query no-result canary on 2026-07-28
+- synthetic, hand-authored provider fixtures
+
+The old package was inspected to understand observed public fields and legacy
+request behavior. Its implementation was not copied into this repository.
+
+The live responses were not stored. Only the observed facts needed for the new
+implementation were retained: the page contained a VQD token and a
+provider-signed `links.duckduckgo.com/d.js` preload path; the final canary
+completed the no-result path with a non-empty VQD.
+
+## Dependency license review
+
+The local lockfile's production dependency tree was inspected on 2026-07-28.
+Observed licenses were MIT, BSD-2-Clause, and ISC. Direct runtime dependencies
+are `cheerio@1.0.0` (MIT) and `undici@6.28.0` (MIT).
+
+## Fixture policy
+
+Fixtures contain invented queries, domains, tokens, titles, descriptions, and
+response payloads. They do not reproduce a third-party page or search response.
+
+## Release review
+
+Before any future publication:
+
+1. review the final tarball and dependency licenses;
+2. confirm this provenance record still matches the implementation;
+3. recheck the package name and trademark disclaimer;
+4. run the Node matrix from the exact tarball;
+5. authorize publication separately.
