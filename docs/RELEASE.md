@@ -15,6 +15,8 @@ review decision.
 
 ## Verification
 
+- [ ] Clone the frozen tag into a new directory.
+- [ ] Confirm that the checkout is clean and does not contain `dist`.
 - [ ] Run `npm ci`.
 - [ ] Run `npm run check`.
 - [ ] Run `npm run test:matrix`.

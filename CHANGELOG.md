@@ -5,15 +5,31 @@ not mean that npm or a public repository contains the package.
 
 ## Unreleased
 
+No changes.
+
+## 0.1.0-rc.2 - 2026-07-29
+
+Frozen local candidate for a new independent release review. The package
+remains private and unpublished.
+
 ### Fixed
 
 - Keep the installed-tarball type fixture outside the root TypeScript project
   so `npm ci` followed by `npm run check` works from a clean checkout.
 
+### Review
+
+- `0.1.0-rc.1` failed independent review under finding `RC1-001` because the
+  mandatory clean-checkout command returned TS2307.
+
 ## 0.1.0-rc.1 - 2026-07-28
 
 Frozen local candidate for independent release review. The package remains
 private and unpublished.
+
+Independent review rejected this candidate under finding `RC1-001`. The root
+TypeScript project tried to resolve an installed-tarball fixture through an
+untracked `dist/index.d.ts`.
 
 ### Added
 

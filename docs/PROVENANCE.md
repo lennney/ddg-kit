@@ -33,9 +33,15 @@ response payloads. They do not reproduce a third-party page or search response.
 
 ## Release review
 
-Version `0.1.0-rc.1` is a private local candidate. The local
-`v0.1.0-rc.1` tag identifies the frozen review commit. Neither identifier
-represents an npm publication or a public release.
+Independent review rejected `0.1.0-rc.1` under finding `RC1-001`. The mandatory
+`npm run check` command failed in two fresh bundle clones because the root
+TypeScript project included an installed-tarball fixture and tried to resolve
+the untracked `dist/index.d.ts`.
+
+Version `0.1.0-rc.2` excludes that fixture from the root project and adds a
+regression test for the TypeScript project boundary. The local
+`v0.1.0-rc.2` tag identifies the new frozen review commit. The package remains
+private and unpublished.
 
 Before publication:
 

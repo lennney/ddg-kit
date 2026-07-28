@@ -7,14 +7,26 @@ acceptance.
 
 ## Candidate under review
 
-- Version: `0.1.0-rc.1`
-- Expected local tag: `v0.1.0-rc.1`
+- Version: `0.1.0-rc.2`
+- Expected local tag: `v0.1.0-rc.2`
 - Publication state: private and unpublished
 - Intended runtime: Node.js 18.17 or newer
 - Intended surfaces: Web search, News search, ESM, and CommonJS
 
 The candidate does not include npm publication, a public repository, a GitHub
 Release, provenance attestation, or downstream maintainer approval.
+
+## Prior candidate result
+
+An independent reviewer rejected `0.1.0-rc.1` under finding `RC1-001`.
+`npm run check` returned TS2307 in two fresh bundle clones because the root
+TypeScript project included the installed-tarball type fixture. The
+`0.1.0-rc.2` candidate excludes that fixture from the root project and adds a
+regression test that checks the project boundary.
+
+The `0.1.0-rc.2` reviewer must not rely on the prior review or the author's
+repair evidence. A reviewer who did not prepare this candidate must run the
+full procedure and select a fresh failure case.
 
 ## Materials
 
@@ -30,18 +42,19 @@ The reviewer must compute the commit ID and tarball hash again.
 
 ## Acceptance procedure
 
-1. Check out the tag in a clean worktree and confirm that `HEAD` matches the
-   supplied commit ID.
-2. Run `npm ci`.
-3. Run `npm run check`.
-4. Run `npm run test:matrix`.
-5. Run `npm audit --omit=dev`.
-6. Run `npm run pack:dry-run`.
-7. Build a new tarball and compare its file list with the supplied artifact.
-8. Install the tarball in clean ESM and CommonJS consumers.
-9. Inspect the package for credentials, environment files, temporary paths,
+1. Clone the supplied Git bundle into a new directory. Check out the tag and
+   confirm that `HEAD` matches the supplied commit ID.
+2. Confirm that the checkout is clean and does not contain `dist`.
+3. Run `npm ci`.
+4. Run `npm run check`.
+5. Run `npm run test:matrix`.
+6. Run `npm audit --omit=dev`.
+7. Run `npm run pack:dry-run`.
+8. Build a new tarball and compare its file list with the supplied artifact.
+9. Install the tarball in clean ESM and CommonJS consumers.
+10. Inspect the package for credentials, environment files, temporary paths,
    live response bodies, and unrelated research data.
-10. Select at least one failure case without relying on the author's choice.
+11. Select at least one failure case without relying on the author's choice.
     Confirm that a challenge, timeout, HTTP failure, oversized response, or
     parse failure cannot become a successful empty search.
 

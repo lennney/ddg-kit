@@ -7,7 +7,7 @@ provider failure. `DdgError` identifies rate limits, bot challenges, timeouts,
 HTTP failures, and response changes. The public API supports cancellation, one
 total query deadline, and explicit proxies.
 
-> **Release status:** `0.1.0-rc.1` is a frozen local review candidate. The
+> **Release status:** `0.1.0-rc.2` is a frozen local review candidate. The
 > package remains private, and no npm release or public repository exists. Use
 > it only for local review and canary testing.
 
@@ -202,11 +202,17 @@ The project separates author-run checks from independent acceptance. The
 commands and canary reports below record author-run evidence. They do not prove
 downstream adoption or independent approval.
 
-The `0.1.0-rc.1` candidate has passed:
+The `0.1.0-rc.2` candidate has passed:
 
-- 24 package tests, type checking, build, and packed-consumer tests
+- 25 package tests, type checking, build, and packed-consumer tests
 - packed ESM/CommonJS consumers on Node 18.17.0, 20.20.2, and 22.23.1
 - tarball content inspection and production dependency audit
+
+An independent reviewer rejected `0.1.0-rc.1` because `npm run check` failed
+from a clean checkout. The root TypeScript project included a fixture that must
+resolve `ddg-kit` from an installed tarball. Version `0.1.0-rc.2` excludes that
+fixture from the root project and adds a regression test for the boundary. A
+new independent review of `0.1.0-rc.2` remains pending.
 
 Three downstream projects have local migration evidence:
 
