@@ -1,6 +1,6 @@
 {
   "name": "ddg-kit",
-  "version": "0.0.0",
+  "version": "0.1.0-rc.1",
   "description": "Unofficial Node.js and TypeScript search client for DuckDuckGo.",
   "private": true,
   "type": "module",
@@ -29,6 +29,7 @@
     "SECURITY.md",
     "docs/ARCHITECTURE.md",
     "docs/COMPATIBILITY.md",
+    "docs/INDEPENDENT_REVIEW.md",
     "docs/PROVENANCE.md",
     "docs/RELEASE.md",
     "docs/canary"

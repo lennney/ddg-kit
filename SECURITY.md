@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-`ddg-kit` has no public release. The current `0.0.0` package is a local release
+`ddg-kit` has no public release. Version `0.1.0-rc.1` is a private local review
 candidate and receives no production support commitment.
 
 This file will list supported release lines after publication.

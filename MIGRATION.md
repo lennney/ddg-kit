@@ -64,13 +64,13 @@ successfully and contained no results.
 
 ## Web VQD behavior
 
-A caller-provided Web VQD is treated as a semantic constraint. It must match the
-token in the provider-signed preload, and HTML/Lite fallback is forbidden because
-those representations cannot preserve that token. News can use a provided VQD
+A caller-provided Web VQD is a semantic constraint. It must match the token in
+the provider-signed preload. HTML and Lite fallback cannot preserve that token,
+so the client rejects those fallback paths. News can use a provided VQD
 directly.
 
 ## Rollback
 
-Before publication, rollback is simply removal of the local candidate. For a
-future downstream migration PR, rollback should restore the previous dependency,
-import source, and lockfile entry in one revert.
+Before publication, remove the local candidate to roll back a canary. In a
+downstream migration PR, one revert must restore the previous dependency,
+import source, and lockfile entry.

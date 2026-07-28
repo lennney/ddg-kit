@@ -1,8 +1,16 @@
 # Changelog
 
-This project follows Semantic Versioning after its first public release.
+Public releases will follow Semantic Versioning. A release-candidate entry does
+not mean that npm or a public repository contains the package.
 
 ## Unreleased
+
+No changes.
+
+## 0.1.0-rc.1 - 2026-07-28
+
+Frozen local candidate for independent release review. The package remains
+private and unpublished.
 
 ### Added
 

@@ -1,6 +1,7 @@
 # Compatibility status
 
 Date: 2026-07-28
+Candidate: `0.1.0-rc.1` (private and unpublished)
 
 ## Verified locally
 

@@ -33,7 +33,11 @@ response payloads. They do not reproduce a third-party page or search response.
 
 ## Release review
 
-Before any future publication:
+Version `0.1.0-rc.1` is a private local candidate. The local
+`v0.1.0-rc.1` tag identifies the frozen review commit. Neither identifier
+represents an npm publication or a public release.
+
+Before publication:
 
 1. review the final tarball and dependency licenses;
 2. confirm this provenance record still matches the implementation;

@@ -1,16 +1,17 @@
 # Release checklist
 
-`ddg-kit` has no public release. Complete this checklist against one frozen Git
-commit before publishing a preview or stable version.
+`ddg-kit` has no public release. Use this checklist for each preview or stable
+release. Keep the author-run verification record separate from the independent
+review decision.
 
-## Candidate
+## Local review candidate
 
-- [ ] Set the intended version and remove `private: true` in one reviewed
-  release change.
+- [ ] Set the intended Semantic Versioning identifier.
+- [ ] Keep `private: true` while publication remains unauthorized.
 - [ ] Confirm README installation and status text match that version.
 - [ ] Update `CHANGELOG.md`, compatibility status, and provenance.
-- [ ] Check that the package name and repository metadata point to the intended
-  public locations.
+- [ ] Confirm that absent public repository metadata is described as pending.
+- [ ] Commit the candidate and create one local annotated tag.
 
 ## Verification
 
@@ -26,15 +27,20 @@ commit before publishing a preview or stable version.
 
 ## Review
 
-- [ ] Freeze implementation changes while an independent reviewer selects and
-  runs acceptance cases.
+- [ ] Give the reviewer the tag, commit ID, tarball, SHA-256 hash, and
+  [independent review guide](INDEPENDENT_REVIEW.md).
+- [ ] Freeze code changes while the reviewer selects and runs acceptance cases.
 - [ ] Resolve or document each finding before release.
 - [ ] Keep first-party test results separate from independent acceptance.
 
-## Publication
+## Publication candidate
 
 - [ ] Obtain separate authorization for the public repository, push, npm
   publication, and release announcement.
+- [ ] Add the approved public repository metadata.
+- [ ] Remove `private: true` in a focused manifest change.
+- [ ] Review that manifest change and repeat the tarball, hash, install, and
+  package-content checks.
 - [ ] Publish from the reviewed commit through trusted publishing with
   provenance when available.
 - [ ] Create the Git tag and GitHub Release for the same commit.

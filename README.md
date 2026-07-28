@@ -2,52 +2,52 @@
 
 An unofficial Node.js and TypeScript client for DuckDuckGo Web and News search.
 
-`ddg-kit` gives applications a small search API with explicit failure modes,
-request cancellation, one total timeout, and tested ESM/CommonJS packaging.
+Use `ddg-kit` when an application must distinguish a valid empty search from a
+provider failure. `DdgError` identifies rate limits, bot challenges, timeouts,
+HTTP failures, and response changes. The public API supports cancellation, one
+total query deadline, and explicit proxies.
 
-> **Release status:** the project is a local release candidate. No npm version
-> or public repository exists yet. Do not add `ddg-kit` to a production
-> dependency until a reviewed public release is available.
+> **Release status:** `0.1.0-rc.1` is a frozen local review candidate. The
+> package remains private, and no npm release or public repository exists. Use
+> it only for local review and canary testing.
 
-`ddg-kit` is not affiliated with DuckDuckGo. It is a greenfield compatibility
-replacement for the Web and News API surface used by
-`duck-duck-scrape` consumers. It is not a continuation of that project.
+`ddg-kit` is not affiliated with DuckDuckGo. The project provides a greenfield
+compatibility replacement for the Web and News API surface observed in
+`duck-duck-scrape` consumers. It does not continue or represent that project.
 
 ## Why ddg-kit
 
-Search clients fail in ways that look like valid empty searches. A provider may
-return a bot challenge, rate limit, truncated response, changed payload, or
-timeout. `ddg-kit` reports those cases as typed errors instead of returning
-`{ noResults: true, results: [] }`.
+DuckDuckGo can return a challenge page or a changed payload with an HTTP
+response. A client that parses either response as zero results hides the
+failure. `ddg-kit` returns a typed `DdgError` for these cases.
 
-The package focuses on five properties:
+The package gives current Web and News consumers four migration benefits:
 
-- **Low migration cost.** It preserves the commonly observed `search`,
-  `searchNews`, `SafeSearchType`, `SearchTimeType`, and result types.
-- **Explicit failures.** Callers receive `DdgError` codes for challenges, rate
-  limits, timeouts, HTTP failures, response limits, and parse changes.
-- **Bounded requests.** One logical query shares one deadline across Web,
-  HTML, and Lite representation attempts.
-- **Controlled networking.** Callers can cancel with `AbortSignal` and configure
-  a proxy without exposing transport internals.
-- **Real package checks.** Tests install the packed tarball through ESM,
-  CommonJS, dynamic import, namespace, default, and type-only consumers.
+- **A familiar public API.** It preserves the observed `search`, `searchNews`,
+  `SafeSearchType`, `SearchTimeType`, and result types.
+- **Errors that callers can handle.** `DdgError.code` separates challenges,
+  rate limits, timeouts, HTTP failures, response limits, and parse failures.
+- **Bounded request behavior.** One logical query shares one deadline across
+  Web, HTML, and Lite attempts. Callers can also cancel with `AbortSignal`.
+- **Checks against the packed artifact.** The test suite installs the tarball
+  in ESM and CommonJS consumers. It also checks dynamic imports, namespace and
+  default imports, and type-only use.
 
-The package does not promise to bypass DuckDuckGo rate limits or bot
-challenges. DuckDuckGo does not publish a supported contract for the endpoints
-used here, so provider changes can still cause typed failures.
+`ddg-kit` cannot bypass DuckDuckGo rate limits or bot challenges. DuckDuckGo
+does not publish a supported contract for the endpoints used here. Provider
+changes can cause typed failures until the package adapts.
 
 ## Installation
 
-After a release is published:
+After the package receives a reviewed public release:
 
 ```sh
 npm install ddg-kit
 ```
 
-Until then, use the repository only for local review and canary testing. Formal
-downstream pull requests must pin a published version or a public Git commit,
-not a local tarball path.
+Do not install the local candidate in production. A downstream pull request
+must pin a published version or a public Git commit. It must not depend on a
+local tarball path.
 
 Requirements:
 
@@ -108,7 +108,7 @@ try {
 }
 ```
 
-`DdgError.code` can be:
+Use these `DdgError.code` values:
 
 | Code | Meaning |
 | --- | --- |
@@ -117,7 +117,8 @@ try {
 | `TIMEOUT` | The total query deadline expired. |
 | `RATE_LIMITED` | The provider returned a rate limit. |
 | `BOT_CHALLENGE` | The provider returned a bot or anomaly challenge. |
-| `UPSTREAM_4XX` / `UPSTREAM_5XX` | The provider rejected or failed the request. |
+| `UPSTREAM_4XX` | DuckDuckGo returned a client HTTP error. |
+| `UPSTREAM_5XX` | DuckDuckGo returned a server HTTP error. |
 | `PARSE_ERROR` | A provider response no longer matches the parser contract. |
 | `RESPONSE_TOO_LARGE` | A response crossed the configured safety limit. |
 | `UNKNOWN` | The transport failed without a more specific classification. |
@@ -127,8 +128,7 @@ cooldown after `BOT_CHALLENGE`.
 
 ## Request control
 
-Create a client when an application needs shared timeout, proxy, or cooldown
-policy:
+Create a client to share timeout, proxy, and cooldown policy:
 
 ```ts
 import { createDdgClient } from "ddg-kit";
@@ -167,7 +167,8 @@ replacing an existing client that customizes headers, TLS, or request URLs.
 | `search`, `searchNews`, `createDdgClient` | Public VQD/bootstrap helpers |
 | Safe-search, time, locale, region, offset, max results | Spice endpoints |
 | ESM and CommonJS | MCP server behavior |
-| Timeout, cancellation, explicit proxy | Aggregation, ranking, and token budgets |
+| Timeout and cancellation | Aggregation and ranking |
+| Explicit proxy | Token budgets |
 
 Web representation fallback is internal. Callers do not select Web preload,
 HTML, or Lite parsing paths.
@@ -181,8 +182,8 @@ Many Web and News consumers can replace the package and import source:
 + import { search, SafeSearchType } from "ddg-kit";
 ```
 
-Review the third request argument during migration. `ddg-kit` replaces Needle
-configuration with `RequestOptions`:
+Review the third request argument during migration. `ddg-kit` accepts
+`RequestOptions` in place of Needle options:
 
 ```ts
 await search("query", searchOptions, {
@@ -197,7 +198,11 @@ rollback guidance.
 
 ## Verification evidence
 
-The local release candidate has passed:
+The project separates author-run checks from independent acceptance. The
+commands and canary reports below record author-run evidence. They do not prove
+downstream adoption or independent approval.
+
+The `0.1.0-rc.1` candidate has passed:
 
 - 24 package tests, type checking, build, and packed-consumer tests
 - packed ESM/CommonJS consumers on Node 18.17.0, 20.20.2, and 22.23.1
@@ -205,17 +210,19 @@ The local release candidate has passed:
 
 Three downstream projects have local migration evidence:
 
-| Project | Verified locally | Remaining uncertainty |
-| --- | --- | --- |
-| `one-search-mcp` | 55 tests and build passed; challenge returned `BOT_CHALLENGE` instead of empty success | A positive live result needs a challenge-free window |
-| `OpenCandle` | 37 provider tests, TypeScript, and Biome passed; live News returned 3 mapped results | Upstream review has not occurred |
-| `beeai-framework` | 8 related tests, TypeScript, ESLint, and CJS/ESM bundling passed | Positive live result and full DTS build remain open |
+- **`one-search-mcp`:** 55 tests and the build passed. A challenge returned
+  `BOT_CHALLENGE` instead of an empty success. A positive live result still
+  needs a challenge-free window.
+- **`OpenCandle`:** The provider suite passed 37 tests. TypeScript and Biome
+  also passed. A live News query returned three mapped results. No upstream
+  maintainer has reviewed the migration.
+- **`beeai-framework`:** Eight related tests, TypeScript, ESLint, and CJS/ESM
+  bundling passed. A positive live result and the full DTS build remain open.
 
-These results are implementation evidence from local temporary clones. No
-downstream maintainer has reviewed or merged a migration, and no production
-adoption claim is made. Read the detailed
-[canary reports](docs/canary/README.md) and
-[compatibility status](docs/COMPATIBILITY.md).
+No downstream maintainer has reviewed or merged these migrations. Read the
+[canary reports](docs/canary/README.md), the
+[compatibility status](docs/COMPATIBILITY.md), and the
+[independent review guide](docs/INDEPENDENT_REVIEW.md).
 
 ## Development
 
@@ -240,13 +247,15 @@ security issues through the process in [SECURITY.md](SECURITY.md).
 ## Release integrity
 
 A public release must tie one Git commit to one Git tag, GitHub Release, npm
-package, and recorded tarball hash. The project has not completed npm trusted
-publishing or provenance attestation.
+package, and recorded tarball hash. The project has not used npm trusted
+publishing or produced a provenance attestation.
 
 See [CHANGELOG.md](CHANGELOG.md), the [release checklist](docs/RELEASE.md), and
-the [implementation provenance](docs/PROVENANCE.md).
+the [provenance record](docs/PROVENANCE.md). The
+[independent review guide](docs/INDEPENDENT_REVIEW.md) defines the acceptance
+record required before publication.
 
 ## License
 
-Apache-2.0. The [provenance record](docs/PROVENANCE.md) documents the greenfield
-implementation process and dependency license review.
+Apache-2.0. The [provenance record](docs/PROVENANCE.md) describes the
+greenfield code origin and dependency license review.
