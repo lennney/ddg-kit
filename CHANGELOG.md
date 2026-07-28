@@ -5,11 +5,20 @@ not mean that npm or a public repository contains the package.
 
 ## Unreleased
 
-### Documentation
+No changes.
 
-- Clarify the project position, trust evidence, and contribution boundaries.
-- Add repository copies of the RC1 rejection and RC2 acceptance reports.
-- Record the completed RC2 review without changing the frozen tag.
+## 0.1.0 - 2026-07-29
+
+First public release in the community-maintained successor line for
+`duck-duck-scrape` Web and News consumers.
+
+### Release
+
+- Promote the runtime code accepted in `v0.1.0-rc.2` without runtime changes.
+- Add public repository metadata and a provenance-enabled npm publish workflow.
+- Publish the RC1 rejection and RC2 acceptance reports in the repository.
+- Rewrite the README around installation, quick start, API behavior, migration,
+  support boundaries, and verifiable maintenance evidence.
 
 ## 0.1.0-rc.2 - 2026-07-29
 

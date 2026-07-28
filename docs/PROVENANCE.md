@@ -45,8 +45,20 @@ regression test for the TypeScript project boundary. The local
 A fresh reviewer accepted RC2 with documented publication conditions after
 rebuilding the exact tarball, running the Node matrix, installing clean ESM and
 CommonJS consumers, inspecting package contents, and selecting a News HTTP 418
-failure case. The package remains private and unpublished. The acceptance does
-not authorize a public repository, manifest changes, push, or publication.
+failure case. At review time, the package remained private and unpublished.
+The acceptance did not authorize a public repository, manifest changes, push,
+or publication.
+
+## Stable promotion
+
+Version `0.1.0` promotes the runtime code from the accepted RC2 commit. Changes
+after that commit update documentation, package version and repository
+metadata, publication settings, and the publish workflow. They do not change
+source code, runtime dependencies, build scripts, tests, or the public API.
+
+The stable release keeps the RC2 code acceptance record. Release preparation
+must still build the final `0.1.0` tarball, record a new hash, inspect its
+contents, and install that exact file in clean ESM and CommonJS consumers.
 
 Before publication:
 

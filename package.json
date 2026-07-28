@@ -1,8 +1,7 @@
 {
   "name": "ddg-kit",
-  "version": "0.1.0-rc.2",
-  "description": "Unofficial Node.js and TypeScript search client for DuckDuckGo.",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Community-maintained DuckDuckGo Web and News client for duck-duck-scrape consumers.",
   "type": "module",
   "engines": {
     "node": ">=18.17"
@@ -35,6 +34,18 @@
     "docs/canary"
   ],
   "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lennney/ddg-kit.git"
+  },
+  "homepage": "https://github.com/lennney/ddg-kit#readme",
+  "bugs": {
+    "url": "https://github.com/lennney/ddg-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
@@ -47,6 +58,11 @@
   "keywords": [
     "search",
     "duckduckgo",
+    "ddg",
+    "duck-duck-scrape",
+    "search-client",
+    "web-search",
+    "news-search",
     "typescript"
   ],
   "license": "Apache-2.0",

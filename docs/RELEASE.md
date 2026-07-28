@@ -1,8 +1,7 @@
 # Release checklist
 
-`ddg-kit` has no public release. Use this checklist for each preview or stable
-release. Keep the author-run verification record separate from the independent
-review decision.
+Use this checklist for each preview or stable release. Keep code acceptance,
+release-delta verification, and publication authorization as separate records.
 
 ## Local review candidate
 
@@ -29,11 +28,16 @@ review decision.
 
 ## Review
 
-- [ ] Give the reviewer the tag, commit ID, tarball, SHA-256 hash, and
-  [independent review guide](INDEPENDENT_REVIEW.md).
-- [ ] Freeze code changes while the reviewer selects and runs acceptance cases.
-- [ ] Resolve or document each finding before release.
-- [ ] Keep first-party test results separate from independent acceptance.
+- [ ] Compare the release commit with the last accepted runtime commit.
+- [ ] Reuse the accepted code decision when the delta contains only
+  documentation, version metadata, repository metadata, and release workflow
+  changes.
+- [ ] Run a new independent review when source code, runtime dependencies,
+  build behavior, tests, or the public API changes.
+- [ ] For a release-only delta, repeat the tarball hash, content inspection,
+  and clean ESM/CommonJS installs.
+- [ ] Keep first-party verification separate from the inherited code
+  acceptance record.
 
 ## Publication candidate
 

@@ -1,7 +1,7 @@
 # Compatibility status
 
 Date: 2026-07-29
-Candidate: `0.1.0-rc.2` (private and unpublished)
+Release line: `0.1.0`
 
 ## Verified locally
 
@@ -62,3 +62,7 @@ The local suite and downstream canaries remain author-run evidence. A separate
 reviewer accepted the frozen RC2 candidate after isolated artifact, package,
 failure-case, and clean-checkout verification. The review does not prove
 publication, production adoption, or downstream maintainer approval.
+
+Version `0.1.0` promotes the accepted RC2 runtime code. The stable release
+delta contains documentation, repository metadata, package version metadata,
+and the publish workflow. It does not change runtime behavior.
