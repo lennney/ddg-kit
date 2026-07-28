@@ -5,7 +5,10 @@ not mean that npm or a public repository contains the package.
 
 ## Unreleased
 
-No changes.
+### Fixed
+
+- Keep the installed-tarball type fixture outside the root TypeScript project
+  so `npm ci` followed by `npm run check` works from a clean checkout.
 
 ## 0.1.0-rc.1 - 2026-07-28
 
