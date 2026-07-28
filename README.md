@@ -2,18 +2,38 @@
 
 An unofficial Node.js and TypeScript client for DuckDuckGo Web and News search.
 
-Use `ddg-kit` when an application must distinguish a valid empty search from a
-provider failure. `DdgError` identifies rate limits, bot challenges, timeouts,
-HTTP failures, and response changes. The public API supports cancellation, one
-total query deadline, and explicit proxies.
+`ddg-kit` gives applications a small Web/News API that returns typed results or
+explicit failures. It distinguishes a valid empty search from a rate limit, bot
+challenge, timeout, HTTP failure, oversized response, or parse change.
 
-> **Release status:** `0.1.0-rc.2` is a frozen local review candidate. The
-> package remains private, and no npm release or public repository exists. Use
-> it only for local review and canary testing.
+> **Release status:** the frozen local candidate `v0.1.0-rc.2` passed
+> independent isolated acceptance on 2026-07-29. The package remains private
+> and unpublished, and no public repository exists. Changes after that tag are
+> outside the accepted candidate and require a new artifact review.
 
-`ddg-kit` is not affiliated with DuckDuckGo. The project provides a greenfield
+`ddg-kit` is not affiliated with DuckDuckGo. The project is a greenfield
 compatibility replacement for the Web and News API surface observed in
 `duck-duck-scrape` consumers. It does not continue or represent that project.
+
+## Project position
+
+The package owns one job: translate DuckDuckGo Web and News responses into
+typed results or explicit failures. Applications retain control of provider
+selection, retries, caching, ranking, and user-facing behavior.
+
+Use `ddg-kit` when:
+
+- a Node.js application needs low-level Web or News search;
+- a project uses the observed `duck-duck-scrape` Web/News surface;
+- the caller must distinguish provider failure from zero results;
+- the caller needs cancellation, one deadline, or an explicit proxy.
+
+Choose another approach when:
+
+- you need an official DuckDuckGo API or service-level agreement;
+- you need image, video, autocomplete, or spice endpoints;
+- you require guaranteed availability when provider controls reject a request;
+- you need an MCP server, search aggregator, ranking system, or gateway.
 
 ## Why ddg-kit
 
@@ -36,6 +56,36 @@ The package gives current Web and News consumers four migration benefits:
 `ddg-kit` cannot bypass DuckDuckGo rate limits or bot challenges. DuckDuckGo
 does not publish a supported contract for the endpoints used here. Provider
 changes can cause typed failures until the package adapts.
+
+## How to evaluate this project
+
+Each important claim has inspectable evidence:
+
+- **Identity and source.** See the Apache-2.0 license, non-affiliation
+  statement, and [greenfield provenance](docs/PROVENANCE.md).
+- **Public contract.** Type-level and installed-tarball tests cover TypeScript,
+  ESM, CommonJS, and supported import styles.
+- **Failure behavior.** Offline fixtures cover challenges, limits, timeouts,
+  HTTP errors, parse changes, and response-size limits.
+- **Artifact integrity.** The release process rebuilds the tarball, records its
+  SHA-256, scans its contents, and installs that exact file.
+- **Independent acceptance.** The [RC1 report](docs/reviews/0.1.0-rc.1-INDEPENDENT-REPORT.md)
+  records a clean-checkout failure. The [RC2 report](docs/reviews/0.1.0-rc.2-INDEPENDENT-REPORT.md)
+  records the repair and acceptance.
+- **Adoption evidence.** [Local canary reports](docs/canary/README.md) state
+  what passed, what failed, and what remains unknown.
+
+RC2 received `accept with documented conditions`. The reviewer found no
+candidate-level blocking or conditional finding. The recorded conditions cover
+publication authorization and the rule that any package-content change creates
+a new artifact that needs a new hash and focused review.
+
+The report copies were added after the frozen tags. They document the reviewed
+artifacts but are not part of those artifacts.
+
+Local canaries show migration behavior. They do not prove production adoption,
+downstream approval, or long-running provider stability. Read the
+[compatibility status](docs/COMPATIBILITY.md) before choosing the package.
 
 ## Installation
 
@@ -173,6 +223,48 @@ replacing an existing client that customizes headers, TLS, or request URLs.
 Web representation fallback is internal. Callers do not select Web preload,
 HTML, or Lite parsing paths.
 
+## Maintenance and contribution policy
+
+The project accepts changes that strengthen the supported Web/News contract and
+keep provider uncertainty visible.
+
+### Accepted changes
+
+- Reproducible Web or News fixes with a focused test and a synthetic fixture.
+- Better error classification, cancellation, timeout, proxy, response-limit,
+  or credential-redaction behavior.
+- TypeScript, ESM, CommonJS, package-content, and supported-Node compatibility
+  fixes.
+- Documentation corrections, migration evidence, and tests that make a current
+  limitation easier to verify.
+- Private security reports that follow [SECURITY.md](SECURITY.md).
+
+### Proposal required
+
+Open an issue or design proposal before changing:
+
+- the public API or result contract;
+- fallback, retry, timeout, cooldown, or proxy policy;
+- runtime dependencies or supported Node versions;
+- the current Web/News product boundary.
+
+A proposal must name the caller need, observable behavior, compatibility cost,
+test plan, and rollback path.
+
+### Changes we do not accept
+
+- Code that bypasses or disguises bot challenges, rate limits, CAPTCHAs, or
+  other provider controls.
+- Silent option removal, silent semantic changes, or conversion of uncertain
+  responses into successful empty results.
+- Stored live response bodies, cookies, signed URLs, search tokens, proxy
+  credentials, or private queries.
+- Unrelated provider, MCP, aggregation, ranking, or application refactors in a
+  focused client fix.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the local checks and pull-request
+evidence expected with a change.
+
 ## Migrating from duck-duck-scrape
 
 Many Web and News consumers can replace the package and import source:
@@ -198,21 +290,22 @@ rollback guidance.
 
 ## Verification evidence
 
-The project separates author-run checks from independent acceptance. The
-commands and canary reports below record author-run evidence. They do not prove
-downstream adoption or independent approval.
+The project records author-run checks, local canaries, and independent
+acceptance separately. Author-run evidence does not prove downstream adoption
+or independent approval.
 
-The `0.1.0-rc.2` candidate has passed:
+Author-run checks for `0.1.0-rc.2` passed:
 
 - 25 package tests, type checking, build, and packed-consumer tests
 - packed ESM/CommonJS consumers on Node 18.17.0, 20.20.2, and 22.23.1
 - tarball content inspection and production dependency audit
 
-An independent reviewer rejected `0.1.0-rc.1` because `npm run check` failed
-from a clean checkout. The root TypeScript project included a fixture that must
-resolve `ddg-kit` from an installed tarball. Version `0.1.0-rc.2` excludes that
-fixture from the root project and adds a regression test for the boundary. A
-new independent review of `0.1.0-rc.2` remains pending.
+The independent RC1 reviewer rejected that candidate because `npm run check`
+failed from a clean checkout. RC2 fixed the TypeScript project boundary and
+added a regression test. A different reviewer rebuilt and inspected RC2, ran
+all required checks, and selected a News HTTP 418 case. The call returned
+`UPSTREAM_4XX` instead of an empty success. The reviewer accepted RC2 with
+publication conditions and found no candidate-level finding.
 
 Three downstream projects have local migration evidence:
 

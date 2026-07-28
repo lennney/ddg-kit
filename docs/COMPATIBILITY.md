@@ -1,6 +1,6 @@
 # Compatibility status
 
-Date: 2026-07-28
+Date: 2026-07-29
 Candidate: `0.1.0-rc.2` (private and unpublished)
 
 ## Verified locally
@@ -15,7 +15,7 @@ Candidate: `0.1.0-rc.2` (private and unpublished)
 - query and option validation, result truncation, and structured errors
 - one total logical-query deadline
 - caller abort preservation
-- explicit proxy configuration and credential-safe failures
+- explicit proxy selection and credential-safe failures
 - bounded client-local challenge cooldown
 - response-size limits
 - one explicit live no-result logical query completed with a valid VQD and no
@@ -50,14 +50,15 @@ the repository.
 - DuckDuckGo does not provide a supported public contract for these endpoints.
 - Current Web preload parsing depends on provider-emitted page and JavaScript
   structures and can fail closed with `PARSE_ERROR`.
-- Web fallback does not preserve a caller-provided VQD and is therefore rejected
-  instead of silently ignoring it.
+- Web fallback cannot preserve a caller-provided VQD. The client rejects that
+  fallback instead of silently ignoring the VQD.
 - Web result enrichment fields such as embedded image/video modules are outside
   P0.
 - Default CI does not contact DuckDuckGo.
 
 ## Evidence status
 
-The local suite and downstream canaries are implementation evidence, not
-independent acceptance. No claim is made that the package has been published,
-adopted by downstreams, or accepted by their maintainers.
+The local suite and downstream canaries remain author-run evidence. A separate
+reviewer accepted the frozen RC2 candidate after isolated artifact, package,
+failure-case, and clean-checkout verification. The review does not prove
+publication, production adoption, or downstream maintainer approval.

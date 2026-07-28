@@ -3,17 +3,38 @@
 `ddg-kit` keeps a small public interface and treats DuckDuckGo as an unstable
 external dependency. Changes should preserve that boundary.
 
-## Before changing code
+## Focused changes
 
-Open an issue or proposal for:
+You can start a pull request for:
+
+- reproducible Web or News parser fixes with synthetic fixtures;
+- error, cancellation, timeout, proxy, response-limit, or redaction fixes;
+- TypeScript and package-consumer compatibility fixes;
+- documentation corrections and focused test coverage.
+
+Keep each change inside the current Web/News client boundary.
+
+## Proposal first
+
+Open an issue or design proposal before changing:
 
 - new public API;
 - a new search surface such as images or video;
 - changes to fallback, retry, timeout, or proxy policy;
 - dependency changes that affect package consumers.
 
-Focused parser fixes, fixture updates, documentation corrections, and test
-coverage can start as a pull request.
+State the caller need, observable behavior, compatibility cost, test plan, and
+rollback path.
+
+## Changes not accepted
+
+- Provider-control bypasses for bot challenges, rate limits, CAPTCHAs, or
+  access controls.
+- Silent option removal or conversion of uncertain responses into empty
+  success.
+- Fixtures copied from live response bodies or files that contain cookies,
+  signed URLs, tokens, credentials, or private queries.
+- Unrelated MCP, aggregation, ranking, provider, or application refactors.
 
 ## Local checks
 
@@ -26,8 +47,8 @@ npm run test:matrix
 npm run pack:dry-run
 ```
 
-Keep default tests offline. Do not add provider response bodies copied from live
-traffic. Fixtures must use invented queries, domains, tokens, and content.
+Keep default tests offline. Do not copy live provider response bodies into
+fixtures. Fixtures must use invented queries, domains, tokens, and content.
 
 ## Design rules
 

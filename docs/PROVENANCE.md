@@ -1,6 +1,6 @@
-# Implementation provenance
+# Code provenance
 
-`ddg-kit` is a greenfield implementation under Apache-2.0.
+`ddg-kit` contains new code under Apache-2.0.
 
 ## Sources used as behavioral evidence
 
@@ -12,7 +12,7 @@
 - synthetic, hand-authored provider fixtures
 
 The old package was inspected to understand observed public fields and legacy
-request behavior. Its implementation was not copied into this repository.
+request behavior. No code from that package was copied into this repository.
 
 The live responses were not stored. The project retained response
 classification facts without response bodies: a page contained a VQD token and
@@ -40,13 +40,18 @@ the untracked `dist/index.d.ts`.
 
 Version `0.1.0-rc.2` excludes that fixture from the root project and adds a
 regression test for the TypeScript project boundary. The local
-`v0.1.0-rc.2` tag identifies the new frozen review commit. The package remains
-private and unpublished.
+`v0.1.0-rc.2` tag identifies the frozen review commit.
+
+A fresh reviewer accepted RC2 with documented publication conditions after
+rebuilding the exact tarball, running the Node matrix, installing clean ESM and
+CommonJS consumers, inspecting package contents, and selecting a News HTTP 418
+failure case. The package remains private and unpublished. The acceptance does
+not authorize a public repository, manifest changes, push, or publication.
 
 Before publication:
 
 1. review the final tarball and dependency licenses;
-2. confirm this provenance record still matches the implementation;
+2. confirm this provenance record still matches the code;
 3. recheck the package name and trademark disclaimer;
 4. run the Node matrix from the exact tarball;
 5. freeze the candidate for independent review;

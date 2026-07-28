@@ -5,7 +5,7 @@ record fresh results from the tagged commit. Author-run test logs and local
 canary reports provide context, but they do not count as independent
 acceptance.
 
-## Candidate under review
+## Reviewed candidate
 
 - Version: `0.1.0-rc.2`
 - Expected local tag: `v0.1.0-rc.2`
@@ -16,17 +16,22 @@ acceptance.
 The candidate does not include npm publication, a public repository, a GitHub
 Release, provenance attestation, or downstream maintainer approval.
 
+The reviewer accepted RC2 with documented publication conditions. Read the
+[completed report](reviews/0.1.0-rc.2-INDEPENDENT-REPORT.md). The report copy
+was added after the frozen tag and is not part of the reviewed artifact.
+
 ## Prior candidate result
 
-An independent reviewer rejected `0.1.0-rc.1` under finding `RC1-001`.
+An independent reviewer rejected `0.1.0-rc.1` under finding `RC1-001`. Read the
+[completed RC1 report](reviews/0.1.0-rc.1-INDEPENDENT-REPORT.md).
 `npm run check` returned TS2307 in two fresh bundle clones because the root
 TypeScript project included the installed-tarball type fixture. The
 `0.1.0-rc.2` candidate excludes that fixture from the root project and adds a
 regression test that checks the project boundary.
 
-The `0.1.0-rc.2` reviewer must not rely on the prior review or the author's
-repair evidence. A reviewer who did not prepare this candidate must run the
-full procedure and select a fresh failure case.
+The `0.1.0-rc.2` reviewer did not rely on the prior review or the author's
+repair evidence. A reviewer who did not prepare the candidate ran the full
+procedure and selected a fresh failure case.
 
 ## Materials
 

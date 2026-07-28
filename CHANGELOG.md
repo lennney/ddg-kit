@@ -5,12 +5,19 @@ not mean that npm or a public repository contains the package.
 
 ## Unreleased
 
-No changes.
+### Documentation
+
+- Clarify the project position, trust evidence, and contribution boundaries.
+- Add repository copies of the RC1 rejection and RC2 acceptance reports.
+- Record the completed RC2 review without changing the frozen tag.
 
 ## 0.1.0-rc.2 - 2026-07-29
 
-Frozen local candidate for a new independent release review. The package
-remains private and unpublished.
+Frozen local candidate reviewed through the independent release process. The
+package remains private and unpublished.
+
+Independent isolated review accepted this candidate with documented
+publication conditions and no candidate-level finding.
 
 ### Fixed
 
@@ -38,8 +45,8 @@ untracked `dist/index.d.ts`.
   consumers.
 - Typed `DdgError` failures for input, timeout, rate limit, bot challenge,
   upstream, response-size, and parse errors.
-- One total query deadline, `AbortSignal`, explicit proxy configuration, and
-  bounded client-local challenge cooldown.
+- One total query deadline, `AbortSignal`, explicit proxies, and bounded
+  client-local challenge cooldown.
 - ESM, CommonJS, dynamic import, namespace, default, and type-only packed
   consumer checks.
 - Node 18.17, 20, and 22 packed-tarball compatibility matrix.
