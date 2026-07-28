@@ -149,11 +149,17 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 - 已验证、未验证和已知限制分别列出
 - 版本保持 private/未发布，直到获得单独授权
 
-### R7 — 下游 canary 与社区迁移
+### R7 — 本地下游 canary
 
-状态：门控，尚未授权
+状态：进行中；前三个本地 canary 已完成
 
-建议顺序：
+记录：
+
+- [`one-search-mcp` 本地 canary](docs/canary/2026-07-28-one-search-mcp.md)
+- [`OpenCandle` 本地 canary](docs/canary/2026-07-28-opencandle.md)
+- [`beeai-framework` 本地 canary](docs/canary/2026-07-28-beeai-framework.md)
+
+覆盖顺序：
 
 1. `one-search-mcp`
 2. `OpenCandle`
@@ -161,8 +167,31 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 4. `@ericthered926/duckduckgo-mcp-server`
 5. `duckduckgo-mcp-server`
 
-每个迁移只替换依赖、import、mock 和必要的 typed error 映射，不顺带重构调用方。
-任何 fork、push、PR、issue 或联络均需单独授权。
+前三个 canary 已提供足够的接口反馈。第四、第五个在首个外部维护者反馈前暂停，
+避免扩散未经外部审查的迁移判断。
+
+每个迁移只替换依赖、import、mock、必要的 typed error 映射和现行合同文档，
+不顺带重构调用方。
+
+### R8 — 公开发布与外部验证
+
+状态：准备中；外部动作未授权
+
+本地准备：
+
+- README、SECURITY、CHANGELOG、贡献指南和发布清单
+- 冻结候选与独立发布审查
+- 版本、仓库元数据、tarball 和哈希一致性
+
+外部门：
+
+1. 创建公开仓库并推送固定候选
+2. 发布 npm preview
+3. 创建对应 Git tag 和 GitHub Release
+4. 提交一个小型下游 draft PR
+5. 根据维护者反馈决定是否继续其他 PR
+
+远程建仓、push、npm 发布、fork、PR、issue 和外部联系分别授权。
 
 ## 质量规则
 
@@ -175,5 +204,5 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 
 ## 当前下一步
 
-保持本地候选不变并处理真实采用前发现的问题。R7 仍为未授权门：不创建远程、
-发布、推送、PR 或外部联系。
+整理本地发布候选，更新信任材料并运行发布检查。候选提交后进入独立审查。
+第四、第五个 canary 暂停。不创建远程、发布、推送、PR 或外部联系。

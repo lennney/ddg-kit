@@ -197,10 +197,12 @@ function parseBang(value: unknown): SearchResult["bang"] {
   return { domain, prefix, title };
 }
 
-function parseWebResults(body: string): SearchResult[] {
+function assertNoBotChallenge(body: string): void {
   if (
     body.includes("bot_challenge") ||
-    body.includes("anomalyDetectionBlock")
+    body.includes("anomalyDetectionBlock") ||
+    /id=["']anomaly-modal["']/i.test(body) ||
+    /Unfortunately,\s+bots\s+use\s+DuckDuckGo\s+too/i.test(body)
   ) {
     throw new DdgError(
       "BOT_CHALLENGE",
@@ -208,6 +210,10 @@ function parseWebResults(body: string): SearchResult[] {
       { retryable: true },
     );
   }
+}
+
+function parseWebResults(body: string): SearchResult[] {
+  assertNoBotChallenge(body);
 
   const payload = extractJsonArray(body);
   const results: SearchResult[] = [];
@@ -275,6 +281,7 @@ function resolveResultUrl(href: string): URL | undefined {
 }
 
 function parseHtmlResults(body: string): SearchResult[] {
+  assertNoBotChallenge(body);
   const $ = load(body);
   const results: SearchResult[] = [];
 
@@ -310,6 +317,7 @@ function parseHtmlResults(body: string): SearchResult[] {
 }
 
 function parseLiteResults(body: string): SearchResult[] {
+  assertNoBotChallenge(body);
   const $ = load(body);
   const snippets = $(".result-snippet").toArray();
   const results: SearchResult[] = [];

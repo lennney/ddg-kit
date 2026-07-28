@@ -8,15 +8,17 @@
 - the dependent/API census stored under `docs/research`
 - one explicit, single-query DuckDuckGo bootstrap probe on 2026-07-28
 - one explicit, single logical-query no-result canary on 2026-07-28
+- local downstream canaries recorded under `docs/canary`
 - synthetic, hand-authored provider fixtures
 
 The old package was inspected to understand observed public fields and legacy
 request behavior. Its implementation was not copied into this repository.
 
-The live responses were not stored. Only the observed facts needed for the new
-implementation were retained: the page contained a VQD token and a
-provider-signed `links.duckduckgo.com/d.js` preload path; the final canary
-completed the no-result path with a non-empty VQD.
+The live responses were not stored. The project retained response
+classification facts without response bodies: a page contained a VQD token and
+a provider-signed `links.duckduckgo.com/d.js` preload path; one canary completed
+the no-result path; HTML/Lite HTTP 202 responses contained challenge markers;
+an OpenCandle News canary mapped three results.
 
 ## Dependency license review
 
@@ -37,4 +39,5 @@ Before any future publication:
 2. confirm this provenance record still matches the implementation;
 3. recheck the package name and trademark disclaimer;
 4. run the Node matrix from the exact tarball;
-5. authorize publication separately.
+5. freeze the candidate for independent review;
+6. authorize remote creation, push, and publication separately.

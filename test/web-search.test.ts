@@ -177,6 +177,36 @@ describe("Web search", () => {
     );
   });
 
+  it("rejects a Lite bot challenge instead of returning empty results", async () => {
+    const transport = new FixtureTransport([
+      response(`
+        <script>var vqd="4-123456789012345678901234567890123456";</script>
+        <script src="https://links.duckduckgo.com/d.js?q=fixture"></script>
+      `),
+      response(`DDG.pageLayout.load('d',[{"t":"EOF"}]);`, {
+        status: 202,
+      }),
+      response("HTML challenge", {
+        status: 202,
+        url: "https://html.duckduckgo.com/html/",
+      }),
+      response(`
+        <form id="anomaly-modal">
+          Unfortunately, bots use DuckDuckGo too.
+        </form>
+      `, {
+        status: 202,
+        url: "https://lite.duckduckgo.com/lite/",
+      }),
+    ]);
+    const client = createDdgClientWithTransport(transport);
+
+    await expect(client.search("fixture")).rejects.toMatchObject({
+      code: "BOT_CHALLENGE",
+    });
+    expect(transport.requests).toHaveLength(4);
+  });
+
   it("validates, maps, and enforces Web search options", async () => {
     const transport = new FixtureTransport([
       response(`

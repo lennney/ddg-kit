@@ -19,6 +19,13 @@ Date: 2026-07-28
 - response-size limits
 - one explicit live no-result logical query completed with a valid VQD and no
   challenge on 2026-07-28
+- HTML/Lite challenge responses classified as `BOT_CHALLENGE` instead of empty
+  success
+- local `one-search-mcp` migration tests and build
+- local OpenCandle Web/News provider tests and one live News query with three
+  mapped results
+- local `beeai-framework` related tests, TypeScript checks, and CJS/ESM
+  bundling
 
 All default tests are offline. Provider fixtures are synthetic and frozen in
 the repository.
@@ -29,9 +36,11 @@ the repository.
 - authenticated or enterprise proxies
 - long-running production traffic
 - all locale/region combinations
-- live non-empty Web and News result mapping
+- live non-empty Web result mapping through the current candidate
 - live behavior under real rate limiting or challenge cooldown
-- downstream repository builds
+- independent downstream builds and maintainer review
+- `beeai-framework` full DTS build after its worker exceeded the local heap
+  limit
 - npm trusted publishing, provenance attestations, or installation from the
   public registry
 
@@ -48,6 +57,6 @@ the repository.
 
 ## Evidence status
 
-The local test suite and single live no-result canary are implementation
-evidence, not independent acceptance. No claim is made that the package has been
-published, adopted by downstreams, or accepted by the original maintainer.
+The local suite and downstream canaries are implementation evidence, not
+independent acceptance. No claim is made that the package has been published,
+adopted by downstreams, or accepted by their maintainers.

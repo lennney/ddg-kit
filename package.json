@@ -19,10 +19,19 @@
   },
   "files": [
     "dist",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "MIGRATION.md",
     "NOTICE",
-    "README.md"
+    "README.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "docs/ARCHITECTURE.md",
+    "docs/COMPATIBILITY.md",
+    "docs/PROVENANCE.md",
+    "docs/RELEASE.md",
+    "docs/canary"
   ],
   "sideEffects": false,
   "scripts": {
