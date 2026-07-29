@@ -44,6 +44,8 @@ the repository.
   limit
 - npm trusted publishing, provenance attestations, or installation from the
   public registry
+- Image and video search APIs, including their provider parsers and typed
+  filter options
 
 ## Known limitations
 
@@ -54,6 +56,8 @@ the repository.
   fallback instead of silently ignoring the VQD.
 - Web result enrichment fields such as embedded image/video modules are outside
   P0.
+- Image and video search are planned for P1. Version `0.1.0` does not export or
+  promise those APIs.
 - Default CI does not contact DuckDuckGo.
 
 ## Evidence status

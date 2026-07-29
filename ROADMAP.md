@@ -223,5 +223,52 @@ P0 完成的含义是“形成可审查的本地发布候选”，不自动代�
 ## 当前下一步
 
 `0.1.0` 已在 GitHub 和 npm 公开发布，registry 制品与冻结 tarball 一致。
-`one-search-mcp` PR #14 已提交，当前等待维护者反馈。在收到首个外部反馈
-前，不继续提交 OpenCandle、BeeAI 或其他下游 PR，也不扩大迁移范围。
+`one-search-mcp` PR #14 仍在等待维护者反馈；[OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145)
+和 [`intercept-mcp` PR #6](https://github.com/bighippoman/intercept-mcp/pull/6) 已合入，
+可作为已接受的下游 Web/News 采用证据，但不代表生产 SLA。当前不扩大本次
+Web/News 迁移的公共 API 范围。Images/Videos 进入独立的 P1 设计，不与当前
+下游 PR 混合。
+
+## P1 — Images + Videos
+
+状态：规划中；不属于 `0.1.0` 的兼容承诺
+
+目标：为仍依赖 `duck-duck-scrape` 的多媒体消费者提供可审查的 typed
+compatibility seam，并在下游完成验证后支持完整移除旧依赖。
+
+范围：
+
+- `searchImages`：查询、VQD、locale、offset、安全搜索，以及 color、layout、
+  license、size、type 等图像筛选
+- `searchVideos`：查询、VQD、locale、offset、安全搜索，以及 definition、
+  duration、license 等视频筛选
+- 独立的 Image/Video result types；不把多媒体结果伪装成 Web result
+- 独立的 provider parser 和结构化错误分类；不复用 Web/News parser 的偶然
+  页面假设
+
+完成门槛：
+
+1. 冻结成功、合法空结果、challenge、解析失败、超时、取消和分页/VQD
+   fixtures；默认测试保持离线。
+2. 验证安全搜索、locale、offset、最大结果数和全部公开筛选项；禁止静默
+   忽略调用方传入的参数。
+3. 通过 Node 18/20/22 的 packed ESM/CommonJS 矩阵，并更新兼容性状态、
+   迁移指南和发布清单。
+4. 至少一个实际使用 Images/Videos 的下游 canary（优先 `web3-research-mcp`
+   或 `n8n-nodes-duckduckgo`）完成构建和聚焦测试。
+5. P1 发布后再提交下游 PR 移除 `duck-duck-scrape`；在此之前，下游可以只
+   迁移 Web/News 并诚实保留旧依赖。
+
+## P2 — Other compatibility candidates
+
+状态：候选；没有版本或时间承诺
+
+只有在有明确下游需求、冻结行为证据和独立 fixture 后，才评估以下接口：
+
+- autocomplete
+- public VQD/bootstrap helpers
+- spice endpoints（例如 stocks、forecast 和 dictionary）
+- Web result 的 embedded image/video enrichment fields
+
+这些候选项不属于 `0.1.0` 或当前 P1 目标。它们不能作为现有 Web/News
+迁移 PR 的隐含承诺，也不能在没有独立验证时写入已支持列表。

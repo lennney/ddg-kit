@@ -4,16 +4,38 @@
 [![CI](https://github.com/lennney/ddg-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/lennney/ddg-kit/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/ddg-kit.svg)](LICENSE)
 
-A community-maintained successor for the Web and News search surface of
+A focused, community-maintained compatibility client and maintenance path for
+the Web and News APIs used by
 [`duck-duck-scrape`](https://www.npmjs.com/package/duck-duck-scrape).
 
-`ddg-kit` continues maintenance for applications that depend on the observed
-`duck-duck-scrape` Web and News API. It preserves familiar function names,
-options, enums, and result shapes while adding typed provider failures,
-cancellation, one query deadline, and explicit proxy control.
+`ddg-kit` provides a maintained migration path for applications that depend on
+the observed `duck-duck-scrape` Web and News API. It preserves familiar
+function names, options, enums, and result shapes while adding typed provider
+failures, cancellation, one query deadline, and explicit proxy control.
 
 The code is a greenfield rewrite. `ddg-kit` is not an official
 `duck-duck-scrape` release and is not affiliated with DuckDuckGo.
+
+> Current release: `0.1.0` supports Web and News only. Images, video,
+> autocomplete, public VQD/bootstrap helpers, and spice endpoints are outside
+> the current compatibility claim.
+
+## Relationship to `duck-duck-scrape`
+
+`ddg-kit` occupies the community-maintained compatibility role for downstream
+applications that use the Web and News surface of `duck-duck-scrape`. We
+maintain the greenfield client, compatibility fixtures, release
+artifacts, failure semantics, and migration guidance for that surface.
+
+We do not maintain the `duck-duck-scrape` repository, own its npm package, or
+represent its maintainers. `ddg-kit` is not an official fork, package transfer,
+or DuckDuckGo integration. Its compatibility target is the observed downstream
+API, not an upstream promise.
+
+Applications can migrate Web and News to `ddg-kit` while keeping
+`duck-duck-scrape` for endpoints that are not yet supported here. This staged
+path is intentional: it gives downstream maintainers a maintained compatibility
+option without requiring an all-at-once dependency replacement.
 
 ## Installation
 
@@ -27,7 +49,7 @@ Requirements:
 - ESM or CommonJS
 
 No API key is required. DuckDuckGo does not publish a supported contract for
-the endpoints used by this package, so provider changes can cause typed
+the endpoints used by this package. Provider changes can therefore cause typed
 failures until the package adapts.
 
 ## Quick start
@@ -68,12 +90,12 @@ CommonJS consumers can use the same named API:
 const { search, searchNews } = require("ddg-kit");
 ```
 
-## Why this successor exists
+## Why this package exists
 
-Existing `duck-duck-scrape` consumers need a maintained migration path that
-does not turn provider failures into empty search results. DuckDuckGo can
-return a challenge page, an HTTP error, or a changed payload. `ddg-kit` rejects
-those responses with `DdgError`.
+Many existing `duck-duck-scrape` consumers need a maintained migration path.
+That path must not turn uncertain provider responses into successful empty
+results. DuckDuckGo can return a challenge page, an HTTP error, or a changed
+payload. `ddg-kit` rejects those responses with `DdgError`.
 
 The package keeps the useful part of the prior Web/News contract:
 
@@ -81,7 +103,7 @@ The package keeps the useful part of the prior Web/News contract:
 - familiar Web and News result fields
 - named, namespace, default, dynamic, ESM, and CommonJS imports
 
-The maintained line also adds:
+This release also adds:
 
 - structured errors for challenges, limits, timeouts, HTTP failures, response
   limits, and parse changes
@@ -90,7 +112,7 @@ The maintained line also adds:
 - explicit proxy selection and credential-safe failures
 - tests against the packed npm artifact
 
-## API
+## Public API
 
 | Export | Purpose |
 | --- | --- |
@@ -203,7 +225,7 @@ await search("query", searchOptions, {
 });
 ```
 
-| Included | Outside the current scope |
+| Supported in `0.1.0` | Planned or outside the current scope |
 | --- | --- |
 | Web and News search | Images, video, and autocomplete |
 | `search`, `searchNews`, `createDdgClient` | Public VQD or bootstrap helpers |
@@ -219,6 +241,20 @@ differences, VQD behavior, and rollback guidance.
 controls. Applications that need a supported service-level agreement should
 use an official search API.
 
+### Planned compatibility (P1)
+
+Images and video search are planned for P1. They are not part of the `0.1.0`
+public compatibility claim. These endpoints have different request filters and
+result schemas from Web and News, so P1 will add separate typed APIs and
+parsers. It will not alias image or video results to Web results.
+
+P1 must add frozen fixtures for successful, empty, challenged, malformed,
+timed-out, and paginated responses. It must pass the packed ESM/CommonJS
+matrix and a downstream canary before consumers remove their remaining
+`duck-duck-scrape` dependency. Until then, applications that need Images or
+video should keep that dependency for those operations. They may migrate Web
+and News to `ddg-kit` independently.
+
 ## Verification
 
 Version `0.1.0` promotes the runtime code accepted in `v0.1.0-rc.2`. Changes
@@ -233,8 +269,8 @@ The project records each type of evidence separately:
   HTTP errors, parse changes, and response limits
 - **Independent review:** RC1 was rejected after a clean-checkout failure; RC2
   was accepted after the fix
-- **Migration evidence:** three local downstream canaries record passed checks
-  and unresolved limits
+- **Migration evidence:** downstream canaries and maintainer-reviewed merged
+  pull requests record focused Web/News adoption and unresolved limits
 
 Read the [RC1 rejection report](docs/reviews/0.1.0-rc.1-INDEPENDENT-REPORT.md),
 the [RC2 acceptance report](docs/reviews/0.1.0-rc.2-INDEPENDENT-REPORT.md), and
@@ -243,6 +279,13 @@ the [compatibility status](docs/COMPATIBILITY.md).
 Local canaries do not prove production adoption, downstream maintainer
 approval, Linux or macOS runtime behavior, or long-running provider stability.
 The [canary index](docs/canary/README.md) records the current evidence.
+
+Recent downstream evidence includes
+[OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) and
+[`intercept-mcp` PR #6](https://github.com/bighippoman/intercept-mcp/pull/6).
+Both merged focused Web/News migrations. These merges show maintainer review
+and acceptance of a narrow compatibility change; they do not provide a
+production SLA or prove broad provider stability.
 
 ## Maintenance and contributions
 
