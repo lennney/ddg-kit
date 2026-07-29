@@ -5,7 +5,9 @@ not mean that npm or a public repository contains the package.
 
 ## Unreleased
 
-No changes.
+### Documentation
+
+- Record the `0.1.0` publication evidence and the first downstream PR.
 
 ## 0.1.0 - 2026-07-29
 

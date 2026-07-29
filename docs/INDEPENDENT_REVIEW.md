@@ -9,7 +9,7 @@ acceptance.
 
 - Version: `0.1.0-rc.2`
 - Expected local tag: `v0.1.0-rc.2`
-- Publication state: private and unpublished
+- Publication state at review time: private and unpublished
 - Intended runtime: Node.js 18.17 or newer
 - Intended surfaces: Web search, News search, ESM, and CommonJS
 
@@ -73,7 +73,7 @@ URLs, proxy credentials, and response bodies.
 Confirm that README and migration claims match the tests and reports:
 
 - The project identifies itself as unofficial and greenfield.
-- Installation text says that no public package exists.
+- The frozen RC2 installation text says that no public package exists.
 - The supported surface and deliberate differences are explicit.
 - Local canaries are described as author-run evidence.
 - The docs make no production adoption or downstream approval claim.

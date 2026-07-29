@@ -71,6 +71,6 @@ directly.
 
 ## Rollback
 
-Before publication, remove the local candidate to roll back a canary. In a
-downstream migration PR, one revert must restore the previous dependency,
-import source, and lockfile entry.
+Remove the local candidate to roll back a local canary. In a downstream
+migration PR, one revert must restore the previous dependency, import source,
+and lockfile entry.

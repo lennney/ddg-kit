@@ -56,15 +56,26 @@ after that commit update documentation, package version and repository
 metadata, publication settings, and the publish workflow. They do not change
 source code, runtime dependencies, build scripts, tests, or the public API.
 
-The stable release keeps the RC2 code acceptance record. Release preparation
-must still build the final `0.1.0` tarball, record a new hash, inspect its
-contents, and install that exact file in clean ESM and CommonJS consumers.
+The stable release keeps the RC2 code acceptance record. The release owner
+built the final `0.1.0` tarball from the stable commit, inspected its contents,
+and installed that exact file in clean ESM and CommonJS consumers.
 
-Before publication:
+## Publication record
 
-1. review the final tarball and dependency licenses;
-2. confirm this provenance record still matches the code;
-3. recheck the package name and trademark disclaimer;
-4. run the Node matrix from the exact tarball;
-5. freeze the candidate for independent review;
-6. authorize remote creation, push, and publication separately.
+- Source commit:
+  `f0881c1942d274289c10ab323a88ce48d7ae166f`
+- Git tag and release:
+  [`v0.1.0`](https://github.com/lennney/ddg-kit/releases/tag/v0.1.0)
+- npm package:
+  [`ddg-kit@0.1.0`](https://www.npmjs.com/package/ddg-kit/v/0.1.0)
+- Tarball SHA-256:
+  `4572E4851E7B782076E36C6DB63DB22D2B508B00779F420F511F8B108F9F1FEF`
+- npm integrity:
+  `sha512-8rXECjpAh+dLDtpon+dvF4hnXmskja2MPdIaBNlex7IPZlE04hE42B2+3h1G2MfK41bRFWj5Babu6qUXhNeeDQ==`
+- Publish workflow: run `30382576423` in
+  [GitHub Actions](https://github.com/lennney/ddg-kit/actions)
+
+The publication workflow completed the package checks and requested npm
+provenance. Registry metadata exposes the attestation. A fresh registry
+download matched the frozen tarball SHA-256, and clean ESM and CommonJS
+installation checks passed.

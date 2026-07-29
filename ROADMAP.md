@@ -1,6 +1,7 @@
 # ddg-kit 路线图
 
-状态：R0–R7 已完成；`0.1.0` 本地正式版发布提交已完成，公开发布未授权。
+状态：R0–R7 已完成；`0.1.0` 已公开发布；R8 已完成发布和首个下游
+PR，正在等待外部维护者反馈。
 
 ## 产品目标
 
@@ -8,13 +9,13 @@
 它是 `duck-duck-scrape` 常用 Web/News interface 的全新兼容实现，不继承旧仓库
 历史，也不把 Agent Search 的聚合、排序、证据评分或 Token 预算放进来。
 
-P0 完成的含义是“形成可审查的本地发布候选”，不等于已经发布、被下游采用或获得
-独立验收。
+P0 完成的含义是“形成可审查的本地发布候选”，不自动代表发布、下游采用或独立
+验收。`0.1.0` 后续通过 RC2 独立审查和正式版差量验证，并已公开发布。
 
 ## 已确认决定
 
 - 首选包名：`ddg-kit`
-- 仓库：独立本地仓库
+- 仓库：[`lennney/ddg-kit`](https://github.com/lennney/ddg-kit)
 - P0：Web + News
 - 最低运行时：Node.js 18.17
 - 发布、远程建仓、推送、外部 PR 和联系原作者：分别授权
@@ -131,7 +132,7 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 
 ### R6 — DDGK-006：发布候选
 
-状态：完成（仅本地、未发布）
+状态：完成（发布前候选阶段）
 
 产物：
 
@@ -175,7 +176,8 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 
 ### R8 — 公开发布与外部验证
 
-状态：RC1 已拒绝；RC2 代码已接受；0.1.0 正式版差量已验证；外部动作未授权
+状态：RC1 已拒绝；RC2 代码已接受；`0.1.0` 已发布；首个下游 PR
+待维护者审查
 
 本地准备：
 
@@ -194,12 +196,18 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 
 外部门：
 
-1. 创建公开仓库并推送固定候选
-2. 创建并推送 `v0.1.0` annotated tag
-3. 创建 GitHub Release，由 workflow 发布 npm `0.1.0`
-4. 核对 registry tarball、哈希和 provenance
-5. 提交一个小型下游 draft PR
-6. 根据维护者反馈决定是否继续其他 PR
+1. 已完成：创建公开仓库并推送固定提交
+   `f0881c1942d274289c10ab323a88ce48d7ae166f`
+2. 已完成：创建并推送 `v0.1.0` annotated tag
+3. 已完成：创建
+   [GitHub Release](https://github.com/lennney/ddg-kit/releases/tag/v0.1.0)，
+   由 workflow 发布 npm `0.1.0`
+4. 已完成：registry tarball 与冻结制品一致；SHA-256 为
+   `4572E4851E7B782076E36C6DB63DB22D2B508B00779F420F511F8B108F9F1FEF`；
+   provenance attestation 存在
+5. 已完成：向 `one-search-mcp` 提交
+   [PR #14](https://github.com/yokingma/one-search-mcp/pull/14)
+6. 待完成：根据维护者反馈决定是否继续 OpenCandle、BeeAI 或其他下游 PR
 
 远程建仓、push、npm 发布、fork、PR、issue 和外部联系分别授权。
 
@@ -214,6 +222,6 @@ P0 完成的含义是“形成可审查的本地发布候选”，不等于已�
 
 ## 当前下一步
 
-README、贡献边界、仓库元数据、发布 workflow 和 `0.1.0` 正式版制品已在
-本地完成并通过差量验证。下一步等待创建公开仓库、推送、GitHub Release 和
-npm 发布的单独授权。第四、第五个 canary 暂停。不执行 PR 或外部联系。
+`0.1.0` 已在 GitHub 和 npm 公开发布，registry 制品与冻结 tarball 一致。
+`one-search-mcp` PR #14 已提交，当前等待维护者反馈。在收到首个外部反馈
+前，不继续提交 OpenCandle、BeeAI 或其他下游 PR，也不扩大迁移范围。

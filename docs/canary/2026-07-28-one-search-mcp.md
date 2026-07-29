@@ -1,7 +1,8 @@
 # one-search-mcp 本地 canary
 
 日期：2026-07-28
-状态：兼容验证通过；正向 live 结果受 DuckDuckGo 挑战阻断
+状态：兼容验证通过；PR 已提交并等待维护者反馈；正向 live 结果受
+DuckDuckGo 挑战阻断
 
 ## 范围
 
@@ -11,7 +12,7 @@
 - ddg-kit 提交：`865577c`
 - ddg-kit 包：本地 `ddg-kit-0.0.0.tgz`
 - 操作位置：独立临时 clone
-- 未创建提交、远程、push、PR 或发布
+- 本地 canary 当时未创建提交、远程、push、PR 或发布
 
 ## 基线
 
@@ -70,3 +71,29 @@
 
 DuckDuckGo 在复验时持续返回挑战，所以本次运行没有取得正向搜索结果。兼容
 接口、构建和挑战错误语义已经通过；正向 live 结果仍待无挑战窗口验证。
+
+## 外部后续
+
+日期：2026-07-29
+
+- 目标仓库提交：`247778f40c6ab3caef96966797554b821c502998`
+- 迁移提交：`4ed919fa02fa5b59fb9fb9d3f704796bd37478e1`
+- PR：
+  [`yokingma/one-search-mcp#14`](https://github.com/yokingma/one-search-mcp/pull/14)
+- 依赖：公开发布的 `ddg-kit@^0.1.0`
+
+PR 保留现有 MCP schema 和结果格式，将字符串或数字超时映射为 `timeoutMs`，
+并保留 `AbortSignal`。应用层遇到 `BOT_CHALLENGE` 或不可重试的 `DdgError`
+时停止立即重试。
+
+最终验证：
+
+- DuckDuckGo 与路由聚焦测试：14/14 通过
+- 全量测试：57 个通过，1 个跳过
+- Node 20.20.2、22.23.1：全量测试和构建通过
+- lint：0 个 error，16 个既有 warning
+- `npm pack --dry-run`：通过
+- `npm ci`：与基线相同的 2 个 moderate、4 个 high 审计项
+
+PR 验证未执行 live DuckDuckGo 请求。该 PR 当前为 open，维护者尚未反馈或接受
+迁移。
