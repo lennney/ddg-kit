@@ -1,7 +1,7 @@
 # ddg-kit 路线图
 
-状态：R0–R7 已完成；`0.1.0` 已公开发布；R8 已完成发布和首个下游
-PR，正在等待外部维护者反馈。
+状态：R0–R7 已完成；`0.1.0` 已公开发布；R8 已完成发布和首批下游
+验证。OpenCandle #145 与 intercept-mcp #6 已合入，其他下游 PR 仍在审查。
 
 ## 产品目标
 
@@ -168,16 +168,17 @@ P0 完成的含义是“形成可审查的本地发布候选”，不自动代�
 4. `@ericthered926/duckduckgo-mcp-server`
 5. `duckduckgo-mcp-server`
 
-前三个 canary 已提供足够的接口反馈。第四、第五个在首个外部维护者反馈前暂停，
-避免扩散未经外部审查的迁移判断。
+前三个 canary 已提供足够的接口反馈。OpenCandle #145 与 intercept-mcp #6
+已经提供首批外部维护者反馈和合入证据。后续下游迁移继续逐个审查，不再以
+“尚无首个外部反馈”为暂停理由。
 
 每个迁移只替换依赖、import、mock、必要的 typed error 映射和现行合同文档，
 不顺带重构调用方。
 
 ### R8 — 公开发布与外部验证
 
-状态：RC1 已拒绝；RC2 代码已接受；`0.1.0` 已发布；首个下游 PR
-待维护者审查
+状态：RC1 已拒绝；RC2 代码已接受；`0.1.0` 已发布；下游验证进行中。
+OpenCandle #145 与 intercept-mcp #6 已合入，其他迁移 PR 仍待维护者审查。
 
 本地准备：
 
@@ -207,7 +208,11 @@ P0 完成的含义是“形成可审查的本地发布候选”，不自动代�
    provenance attestation 存在
 5. 已完成：向 `one-search-mcp` 提交
    [PR #14](https://github.com/yokingma/one-search-mcp/pull/14)
-6. 待完成：根据维护者反馈决定是否继续 OpenCandle、BeeAI 或其他下游 PR
+6. 已完成：OpenCandle
+   [PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) 与
+   `intercept-mcp` [PR #6](https://github.com/bighippoman/intercept-mcp/pull/6)
+   已合入
+7. 进行中：`one-search-mcp`、BeeAI 和其他下游 PR 的维护者审查
 
 远程建仓、push、npm 发布、fork、PR、issue 和外部联系分别授权。
 
@@ -223,8 +228,8 @@ P0 完成的含义是“形成可审查的本地发布候选”，不自动代�
 ## 当前下一步
 
 `0.1.0` 已在 GitHub 和 npm 公开发布，registry 制品与冻结 tarball 一致。
-`one-search-mcp` PR #14 仍在等待维护者反馈；[OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145)
-和 [`intercept-mcp` PR #6](https://github.com/bighippoman/intercept-mcp/pull/6) 已合入，
+`one-search-mcp` PR #14 仍在等待维护者反馈；[OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) 和
+[`intercept-mcp` PR #6](https://github.com/bighippoman/intercept-mcp/pull/6) 已合入，
 可作为已接受的下游 Web/News 采用证据，但不代表生产 SLA。当前不扩大本次
 Web/News 迁移的公共 API 范围。Images/Videos 进入独立的 P1 设计，不与当前
 下游 PR 混合。

@@ -1,6 +1,6 @@
 # Compatibility status
 
-Date: 2026-07-29
+Date: 2026-07-30
 Release line: `0.1.0`
 
 ## Verified locally
@@ -39,7 +39,8 @@ the repository.
 - all locale/region combinations
 - live non-empty Web result mapping through the current candidate
 - live behavior under real rate limiting or challenge cooldown
-- independent downstream builds and maintainer review
+- independent downstream builds outside the listed canaries and
+  maintainer-reviewed pull requests
 - `beeai-framework` full DTS build after its worker exceeded the local heap
   limit
 - npm trusted publishing, provenance attestations, or installation from the
@@ -64,8 +65,10 @@ the repository.
 
 The local suite and downstream canaries remain author-run evidence. A separate
 reviewer accepted the frozen RC2 candidate after isolated artifact, package,
-failure-case, and clean-checkout verification. The review does not prove
-publication, production adoption, or downstream maintainer approval.
+failure-case, and clean-checkout verification. OpenCandle PR #145 and
+`intercept-mcp` PR #6 later merged focused Web/News migrations; those merges
+provide downstream maintainer acceptance for those specific changes. None of
+this evidence proves broad production adoption or provider stability.
 
 Version `0.1.0` promotes the accepted RC2 runtime code. The stable release
 delta contains documentation, repository metadata, package version metadata,
