@@ -11,5 +11,14 @@ uncertainty.
 - [`beeai-framework`](2026-07-28-beeai-framework.md)
 
 The reports show which local migration checks passed and which limits remain.
-OpenCandle and BeeAI have no external pull request. No downstream maintainer
-has accepted a migration.
+
+## External adoption records
+
+- [OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) merged on
+  2026-07-29.
+- [`intercept-mcp` PR #6](https://github.com/bighippoman/intercept-mcp/pull/6)
+  merged on 2026-07-29.
+
+These merges show maintainer acceptance of focused downstream changes. They do
+not prove broad production adoption, provider stability, or a service-level
+agreement. The local reports above remain author-run canary evidence.
