@@ -36,8 +36,8 @@ continuous DuckDuckGo availability or a service-level agreement.
 | Namespace import | Namespace exports | Supported with mapping | The supported Web/News exports are covered by packed ESM fixtures |
 | Default namespace import | Frozen default namespace | Supported with mapping | Contains the P0 exports only |
 | Dynamic ESM import | Package exports | Supported with mapping | The supported Web/News exports are covered by packed ESM fixtures |
-| CommonJS `require` | Conditional package export | Supported with mapping | The supported Web/News exports are covered by packed CommonJS fixtures |
-| npm alias under the legacy dependency name | `"duck-duck-scrape": "npm:ddg-kit@0.1.0"` | Supported with restriction | Keeps source imports unchanged for P0-only consumers; a packed alias fixture covers ESM, CommonJS, and TypeScript, and npm/pnpm downstream canaries passed |
+| CommonJS `require` | Conditional package export | Supported with restriction | Runtime use is covered in `0.1.0`; Node16 TypeScript CommonJS declarations are fixed for the next patch release |
+| npm alias under the legacy dependency name | `"duck-duck-scrape": "npm:ddg-kit@0.1.0"` | Supported with restriction | Keeps source imports unchanged for P0-only consumers; `0.1.0` supports the verified ESM and runtime paths, while Node16 TypeScript CommonJS consumers require the next patch release |
 | Node.js runtime | Node.js `>=18.17` | Supported | Node 18, 20, and 22 packed matrix recorded |
 
 ### Options, results, and errors

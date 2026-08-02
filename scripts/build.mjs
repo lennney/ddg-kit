@@ -1,4 +1,4 @@
-import { rm } from "node:fs/promises";
+import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -80,3 +80,23 @@ await rm(join(outputDirectory, "internal"), {
   force: true,
   recursive: true,
 });
+
+// TypeScript's Node16/NodeNext resolver determines a declaration file's module
+// format from its extension. The CommonJS runtime therefore needs a matching
+// .d.cts declaration graph instead of sharing the ESM .d.ts declarations.
+for (const filename of await readdir(outputDirectory)) {
+  if (!filename.endsWith(".d.ts")) {
+    continue;
+  }
+
+  const declaration = await readFile(join(outputDirectory, filename), "utf8");
+  const commonJsDeclaration = declaration.replace(
+    /(["']\.[^"']+)\.js(["'])/g,
+    "$1.cjs$2",
+  );
+  await writeFile(
+    join(outputDirectory, filename.replace(/\.d\.ts$/, ".d.cts")),
+    commonJsDeclaration,
+    "utf8",
+  );
+}

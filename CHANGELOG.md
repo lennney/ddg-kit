@@ -5,6 +5,14 @@ not mean that npm or a public repository contains the package.
 
 ## Unreleased
 
+## 0.1.1 - 2026-08-02
+
+### Fixed
+
+- Publish a CommonJS declaration graph and route the `require` export through
+  it so Node16/NodeNext TypeScript consumers can keep legacy imports when using
+  the npm alias.
+
 ### Documentation
 
 - Record the `0.1.0` publication evidence and the first downstream PR.

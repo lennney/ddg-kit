@@ -1,0 +1,6 @@
+import { SafeSearchType, search } from "duck-duck-scrape";
+
+const safeSearch: SafeSearchType = SafeSearchType.STRICT;
+const webSearch = search("query", { safeSearch });
+
+void webSearch;
