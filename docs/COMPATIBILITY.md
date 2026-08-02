@@ -19,7 +19,7 @@ and must not change the P0 contract silently.
 
 ## Public compatibility matrix
 
-This matrix describes the public interface that `ddg-kit@0.1.0` supports. It
+This matrix describes the public interface that `ddg-kit@0.1.x` supports. It
 separates direct compatibility from deliberate mappings and unsupported legacy
 surfaces. “Supported” means that the interface and its observable behavior are
 covered by repository tests and packed-consumer checks. It does not promise
@@ -27,7 +27,7 @@ continuous DuckDuckGo availability or a service-level agreement.
 
 ### Exports and runtime
 
-| Legacy surface or use | `ddg-kit@0.1.0` | Status | Notes |
+| Legacy surface or use | `ddg-kit@0.1.x` | Status | Notes |
 | --- | --- | --- | --- |
 | Named `search` export | `search` | Supported | Web search result mapping |
 | Named `searchNews` export | `searchNews` | Supported | News result mapping |
@@ -36,13 +36,13 @@ continuous DuckDuckGo availability or a service-level agreement.
 | Namespace import | Namespace exports | Supported with mapping | The supported Web/News exports are covered by packed ESM fixtures |
 | Default namespace import | Frozen default namespace | Supported with mapping | Contains the P0 exports only |
 | Dynamic ESM import | Package exports | Supported with mapping | The supported Web/News exports are covered by packed ESM fixtures |
-| CommonJS `require` | Conditional package export | Supported with restriction | Runtime use is covered in `0.1.0`; Node16 TypeScript CommonJS declarations are fixed for the next patch release |
-| npm alias under the legacy dependency name | `"duck-duck-scrape": "npm:ddg-kit@0.1.0"` | Supported with restriction | Keeps source imports unchanged for P0-only consumers; `0.1.0` supports the verified ESM and runtime paths, while Node16 TypeScript CommonJS consumers require the next patch release |
+| CommonJS `require` | Conditional package export | Supported with mapping | Runtime use is covered in `0.1.0`; Node16 TypeScript CommonJS declarations require `0.1.1` or later |
+| npm alias under the legacy dependency name | `"duck-duck-scrape": "npm:ddg-kit@0.1.1"` | Supported with restriction | Keeps source imports unchanged for P0-only consumers; use `0.1.1` or later for Node16 TypeScript CommonJS projects |
 | Node.js runtime | Node.js `>=18.17` | Supported | Node 18, 20, and 22 packed matrix recorded |
 
 ### Options, results, and errors
 
-| Legacy contract | `ddg-kit@0.1.0` behavior | Status | Migration note |
+| Legacy contract | `ddg-kit@0.1.x` behavior | Status | Migration note |
 | --- | --- | --- | --- |
 | Web query and options | `search(query, options?, request?)` | Supported | Query, safe search, time, locale, region, offset, VQD, and max results are validated |
 | News query and options | `searchNews(query, options?, request?)` | Supported | News keeps its own request and result path; it does not fall back to Web |
@@ -57,7 +57,7 @@ continuous DuckDuckGo availability or a service-level agreement.
 
 ### Legacy surfaces outside P0
 
-| Legacy surface | Status in `ddg-kit@0.1.0` | Current path |
+| Legacy surface | Status in `ddg-kit@0.1.x` | Current path |
 | --- | --- | --- |
 | `searchImages` | Unsupported | Keep `duck-duck-scrape` for this operation |
 | `searchVideos` | Unsupported | Keep `duck-duck-scrape` for this operation |

@@ -1,6 +1,6 @@
 # Migrating from duck-duck-scrape
 
-`ddg-kit@0.1.0` is an unofficial greenfield compatibility replacement for the
+`ddg-kit@0.1.1` is an unofficial greenfield compatibility replacement for the
 Web and News surface of `duck-duck-scrape`. It is not a continuation of the
 original repository and it is not a complete replacement for every legacy
 endpoint.
@@ -48,7 +48,7 @@ If the consumer uses only the P0 Web/News exports, it can keep its existing
 `duck-duck-scrape` import paths and alias the dependency to `ddg-kit`:
 
 ```powershell
-npm install duck-duck-scrape@npm:ddg-kit@0.1.0
+npm install duck-duck-scrape@npm:ddg-kit@0.1.1
 ```
 
 This changes the dependency and lockfile. It does not change source imports.
