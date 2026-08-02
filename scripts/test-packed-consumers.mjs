@@ -1,8 +1,10 @@
-import { cp, mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { spawn, execFileSync } from "node:child_process";
+import { cp, mkdtemp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
 
 const repositoryRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const fixtureRoot = join(repositoryRoot, "test", "fixtures", "consumers");
@@ -30,6 +32,91 @@ function runNpm(args, cwd) {
   });
 }
 
+function runNpmAsync(args, cwd) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [npmCli, ...args], {
+      cwd,
+      stdio: "inherit",
+    });
+    child.once("error", reject);
+    child.once("exit", (code, signal) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+      reject(new Error(`npm exited with code ${code ?? "null"} and signal ${signal ?? "none"}`));
+    });
+  });
+}
+
+async function startPackedRegistry(tarballPath) {
+  const packageJson = JSON.parse(await readFile(join(repositoryRoot, "package.json"), "utf8"));
+  const tarball = await readFile(tarballPath);
+  const shasum = createHash("sha1").update(tarball).digest("hex");
+  const integrity = `sha512-${createHash("sha512").update(tarball).digest("base64")}`;
+  const server = createServer((request, response) => {
+    const pathname = decodeURIComponent(new URL(request.url ?? "/", "http://127.0.0.1").pathname);
+    if (request.method === "GET" && pathname === "/ddg-kit") {
+      const address = server.address();
+      if (address === null || typeof address === "string") {
+        response.writeHead(500).end();
+        return;
+      }
+      const tarballUrl = `http://127.0.0.1:${address.port}/ddg-kit/-/ddg-kit-${packageJson.version}.tgz`;
+      const metadata = {
+        name: packageJson.name,
+        "dist-tags": { latest: packageJson.version },
+        versions: {
+          [packageJson.version]: {
+            ...packageJson,
+            dist: { integrity, shasum, tarball: tarballUrl },
+          },
+        },
+      };
+      response.writeHead(200, { "content-type": "application/json" });
+      response.end(JSON.stringify(metadata));
+      return;
+    }
+
+    if (request.method === "GET" && pathname === `/ddg-kit/-/ddg-kit-${packageJson.version}.tgz`) {
+      response.writeHead(200, {
+        "content-length": tarball.length,
+        "content-type": "application/octet-stream",
+      });
+      response.end(tarball);
+      return;
+    }
+
+    response.writeHead(404).end();
+  });
+
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const address = server.address();
+  if (address === null || typeof address === "string") {
+    throw new Error("Packed registry did not bind a TCP port");
+  }
+  return {
+    packageVersion: packageJson.version,
+    url: `http://127.0.0.1:${address.port}/`,
+    close: () => new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve()))),
+  };
+}
+
+function runRuntimeFixture(fixture, cwd) {
+  if (nodeVersions.length === 0) {
+    runNode([fixture], cwd);
+    return;
+  }
+
+  for (const version of nodeVersions) {
+    runNpm(["exec", "--yes", `--package=node@${version}`, "--", "node", fixture], cwd);
+  }
+}
+
+let registry;
 try {
   const packOutput = runNpm(
     [
@@ -63,6 +150,7 @@ try {
     "utf8",
   );
   await cp(fixtureRoot, consumerRoot, { recursive: true });
+  await rename(join(consumerRoot, "alias-types.ts.fixture"), join(consumerRoot, "alias-types.ts"));
 
   runNpm(
     [
@@ -75,26 +163,21 @@ try {
     consumerRoot,
   );
 
-  for (const fixture of ["runtime-suite.mjs"]) {
-    if (nodeVersions.length === 0) {
-      runNode([fixture], consumerRoot);
-      continue;
-    }
+  registry = await startPackedRegistry(join(temporaryRoot, filename));
+  await runNpmAsync(
+    [
+      "install",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      `--registry=${registry.url}`,
+      `duck-duck-scrape@npm:ddg-kit@${registry.packageVersion}`,
+    ],
+    consumerRoot,
+  );
 
-    for (const version of nodeVersions) {
-      runNpm(
-        [
-          "exec",
-          "--yes",
-          `--package=node@${version}`,
-          "--",
-          "node",
-          fixture,
-        ],
-        consumerRoot,
-      );
-    }
-  }
+  runRuntimeFixture("runtime-suite.mjs", consumerRoot);
+  runRuntimeFixture("alias-runtime.mjs", consumerRoot);
 
   runNode(
     [
@@ -108,9 +191,11 @@ try {
       "--moduleResolution",
       "NodeNext",
       "types.ts",
+      "alias-types.ts",
     ],
     consumerRoot,
   );
 } finally {
+  await registry?.close();
   await rm(temporaryRoot, { force: true, recursive: true });
 }
