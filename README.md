@@ -237,6 +237,11 @@ Web representation fallback is internal. Callers cannot select Web preload,
 HTML, or Lite parsing paths. Read [MIGRATION.md](MIGRATION.md) for deliberate
 differences, VQD behavior, and rollback guidance.
 
+The [public compatibility matrix](docs/COMPATIBILITY.md) is the source for the
+current Web/News P0 contract. It records supported exports, deliberate option
+mappings, structured failure behavior, and legacy surfaces that remain outside
+the release line.
+
 `ddg-kit` does not bypass rate limits, bot challenges, CAPTCHAs, or access
 controls. Applications that need a supported service-level agreement should
 use an official search API.
@@ -262,7 +267,7 @@ after RC2 cover documentation and release metadata, not runtime behavior.
 
 The project records each type of evidence separately:
 
-- **Package checks:** 25 tests, type checking, build, and packed-consumer tests
+- **Package checks:** 27 tests, type checking, build, and packed-consumer tests
 - **Runtime matrix:** packed ESM and CommonJS consumers on Node 18.17, 20, and
   22
 - **Failure behavior:** synthetic fixtures for challenges, limits, timeouts,
@@ -279,6 +284,8 @@ the [compatibility status](docs/COMPATIBILITY.md).
 Local canaries do not prove production adoption, downstream maintainer
 approval, Linux or macOS runtime behavior, or long-running provider stability.
 The [canary index](docs/canary/README.md) records the current evidence.
+The [adoption index](docs/ADOPTERS.md) separates local canaries from
+downstream maintainer acceptance.
 
 Recent downstream evidence includes
 [OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) and
@@ -302,7 +309,10 @@ runtime dependencies, supported Node versions, or Web/News product boundary.
 The project does not accept provider-control bypasses, live response bodies,
 credentials, private queries, silent semantic changes, or unrelated search
 aggregation work. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
-[SECURITY.md](SECURITY.md) before submitting a change.
+[SECURITY.md](SECURITY.md) before submitting a change. Use the
+[support and compatibility guide](docs/SUPPORT.md) to report provider breakage
+or request a new compatibility surface. [GOVERNANCE.md](GOVERNANCE.md)
+describes the maintenance and adoption signals behind trust claims.
 
 ## Development
 
@@ -318,8 +328,10 @@ compatibility, build, or package contents:
 npm run test:matrix
 ```
 
-Default tests stay offline. Live canaries use one logical query with automatic
-retries disabled.
+Default tests stay offline. The opt-in [live E2E runner](docs/LIVE_E2E.md)
+uses one Web request and one News request with automatic retries disabled. A
+provider challenge is recorded as blocked evidence, not as a successful empty
+result.
 
 ## Release integrity
 

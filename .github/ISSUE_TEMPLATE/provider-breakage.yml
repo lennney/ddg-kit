@@ -1,0 +1,95 @@
+name: Provider breakage
+description: Report a reproducible Web or News provider change with safe, redacted evidence.
+title: "[provider] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a known `ddg-kit` Web or News operation that changed behavior.
+        Do not paste provider response bodies, cookies, signed URLs, VQD tokens, proxy credentials, or private queries.
+
+  - type: input
+    id: package-version
+    attributes:
+      label: ddg-kit version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and operating system
+      placeholder: Node.js 20.20.2 on Windows 11
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Operation
+      options:
+        - search
+        - searchNews
+        - unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: representation
+    attributes:
+      label: Representation
+      description: Select the path from diagnostic output, or use unknown.
+      options:
+        - preload
+        - html
+        - lite
+        - news
+        - unknown
+    validations:
+      required: true
+
+  - type: input
+    id: error-code
+    attributes:
+      label: DdgError code or HTTP status
+      placeholder: BOT_CHALLENGE or HTTP 202
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: State the safe, observable result. Do not include live response bodies or secrets.
+      placeholder: search throws BOT_CHALLENGE after the HTML fallback.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: The operation should return parsed results or a documented typed failure.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include commands, options, and a query shape. Replace private values with invented values.
+      placeholder: |
+        1. Install ddg-kit@0.1.0.
+        2. Call search with maxResults: 3 and a synthetic query.
+        3. Observe the error code above.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safe evidence check
+      options:
+        - label: I removed credentials, cookies, signed URLs, VQD tokens, private queries, and provider response bodies.
+          required: true
+        - label: I checked for an existing issue and can reproduce the behavior on the version listed above.
+          required: true

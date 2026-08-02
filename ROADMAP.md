@@ -1,7 +1,8 @@
 # ddg-kit 路线图
 
 状态：R0–R7 已完成；`0.1.0` 已公开发布；R8 已完成发布和首批下游
-验证。OpenCandle #145 与 intercept-mcp #6 已合入，其他下游 PR 仍在审查。
+验证。Web/News P0 已冻结；当前只接受维护修复和兼容性证据，不扩大公共能力。
+OpenCandle #145 与 intercept-mcp #6 已合入，其他下游 PR 仍在审查。
 
 ## 产品目标
 
@@ -212,7 +213,8 @@ OpenCandle #145 与 intercept-mcp #6 已合入，其他迁移 PR 仍待维护者
    [PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) 与
    `intercept-mcp` [PR #6](https://github.com/bighippoman/intercept-mcp/pull/6)
    已合入
-7. 进行中：`one-search-mcp`、BeeAI 和其他下游 PR 的维护者审查
+7. 进行中：BeeAI 和其他下游 canary；`one-search-mcp` PR #14 已于
+   2026-07-31 关闭且未合入
 
 远程建仓、push、npm 发布、fork、PR、issue 和外部联系分别授权。
 
@@ -228,15 +230,61 @@ OpenCandle #145 与 intercept-mcp #6 已合入，其他迁移 PR 仍待维护者
 ## 当前下一步
 
 `0.1.0` 已在 GitHub 和 npm 公开发布，registry 制品与冻结 tarball 一致。
-`one-search-mcp` PR #14 仍在等待维护者反馈；[OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) 和
+`one-search-mcp` PR #14 已关闭且未合入；维护者认可其测试结果，但指出新包的
+供应链和长期维护证据不足。[OpenCandle PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) 和
 [`intercept-mcp` PR #6](https://github.com/bighippoman/intercept-mcp/pull/6) 已合入，
 可作为已接受的下游 Web/News 采用证据，但不代表生产 SLA。当前不扩大本次
 Web/News 迁移的公共 API 范围。Images/Videos 进入独立的 P1 设计，不与当前
 下游 PR 混合。
 
+### P0 — Web/News compatibility freeze
+
+状态：已冻结（2026-08-02）
+
+冻结内容见 [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)。冻结允许：
+
+- Provider parser、失败分类和安全问题修复；
+- Web/News 现有 interface 的回归测试和 packed-consumer 验证；
+- 发布、文档、支持流程和下游迁移证据。
+
+冻结不允许：
+
+- 新增 Images、Videos、autocomplete、Spice 或公共 bootstrap/VQD helper；
+- 扩展聚合、排序、多 Provider 路由或 MCP 行为；
+- 为了扩大兼容面而静默改变现有结果、默认值、错误码或 fallback 语义。
+
+解除冻结前必须有一次真实维护修复发布、一次独立维护者验证，以及跨多个
+发布周期的重复下游使用。新的公共能力必须先走兼容性请求和独立验收。
+
+2026-07-31 已完成三个额外的本地下游 anchor：高下载 Web/News MCP、Web-only
+ MCP，以及带多 provider fallback 的 Node 20 应用。三者均记录为 Canary
+ verified，不计入维护者采用；下一步是从这些证据中选择一个项目准备最小的
+ 维护者审阅 PR。
+
+### R9 — 社区维护回路
+
+状态：本地完成，待真实社区使用验证
+
+本阶段把“社区维护”变成可操作的入口，而不是一句项目定位：
+
+- `docs/SUPPORT.md` 定义 Implemented、Canary verified、Maintainer accepted
+  和 Not verified 四种证据等级；
+- `docs/ADOPTERS.md` 分开记录本地下游 canary、外部 PR 和维护者合入；
+- GitHub issue forms 分开收集 provider breakage 和新的兼容性请求；
+- pull request 模板要求贡献者提供可观察行为、打包消费证据、失败语义、
+  限制和回滚路径；
+- 所有报告继续禁止提交响应体、Cookie、签名 URL、VQD、代理凭证和私有查询。
+
+R9 的验收不是 issue 数量，而是陌生维护者可以用脱敏信息提交可分类的报告，
+并能从一个兼容性请求中看出消费者、合同、fixture、packed consumer、canary
+和回滚要求。`one-search-mcp` 的关闭反馈增加了 R9 的信任验收：需要多个独立
+项目、多个发布周期和非作者维护者参与，才能进行更强的长期维护宣传。R9
+验证后，再根据真实请求决定 P1 的 Images/Videos 顺序。
+
 ## P1 — Images + Videos
 
-状态：规划中；不属于 `0.1.0` 的兼容承诺
+状态：规划中但实施冻结；不属于 `0.1.0` 的兼容承诺。只有在 P0 冻结退出条件
+满足后，才根据真实下游需求重新评估。
 
 目标：为仍依赖 `duck-duck-scrape` 的多媒体消费者提供可审查的 typed
 compatibility seam，并在下游完成验证后支持完整移除旧依赖。

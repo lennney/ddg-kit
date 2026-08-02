@@ -1,0 +1,55 @@
+name: Compatibility request
+description: Request a new downstream surface or a documented compatibility extension.
+title: "[compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for Images, Videos, autocomplete, VQD helpers, spice endpoints, or result fields outside the current claim.
+        A request does not promise implementation or a release date.
+
+  - type: input
+    id: consumer
+    attributes:
+      label: Downstream consumer or integration
+      description: Link to the project or describe the concrete integration.
+      placeholder: https://github.com/example/project
+    validations:
+      required: true
+
+  - type: textarea
+    id: surface
+    attributes:
+      label: Requested surface
+      description: List imports, options, result fields, and failure behavior.
+      placeholder: searchImages with size and license filters, typed challenge errors, and CommonJS support.
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-blocker
+    attributes:
+      label: Current blocker
+      description: Explain why Web/News compatibility is not sufficient.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Proposed acceptance evidence
+      description: Include fixture, packed-consumer, downstream-canary, and rollback expectations.
+      placeholder: |
+        - Synthetic success, empty, challenge, parse-error, timeout, and pagination fixtures.
+        - Node 18/20/22 packed ESM and CommonJS checks.
+        - Focused canary in the linked consumer.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Scope check
+      options:
+        - label: I understand that provider bypasses, private response bodies, credentials, and an SLA are outside this request.
+          required: true

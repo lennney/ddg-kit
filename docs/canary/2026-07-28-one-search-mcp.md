@@ -1,8 +1,7 @@
 # one-search-mcp 本地 canary
 
 日期：2026-07-28
-状态：兼容验证通过；PR 已提交并等待维护者反馈；正向 live 结果受
-DuckDuckGo 挑战阻断
+状态：兼容验证通过；PR 未合入；正向 live 结果受 DuckDuckGo 挑战阻断
 
 ## 范围
 
@@ -95,5 +94,13 @@ PR 保留现有 MCP schema 和结果格式，将字符串或数字超时映射�
 - `npm pack --dry-run`：通过
 - `npm ci`：与基线相同的 2 个 moderate、4 个 high 审计项
 
-PR 验证未执行 live DuckDuckGo 请求。该 PR 当前为 open，维护者尚未反馈或接受
-迁移。
+PR 验证未执行 live DuckDuckGo 请求。后续状态见下方外部结果。
+
+## 外部结果（2026-07-31）
+
+维护者关闭 [PR #14](https://github.com/yokingma/one-search-mcp/pull/14)，未合入
+迁移。维护者确认实现通过测试，但认为新包当前的供应链风险和长期维护证据
+不足以采用；待形成成熟维护轨迹和独立的长期采用证据后再考虑。
+
+这次结果说明当前主要缺口是维护信任，而不是 Web API 兼容合同。该 canary
+仍保留为兼容验证证据，但不计入已接受的下游采用数量。

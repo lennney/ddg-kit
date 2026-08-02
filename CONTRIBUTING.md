@@ -14,6 +14,16 @@ You can start a pull request for:
 
 Keep each change inside the current Web/News client boundary.
 
+Use the [provider breakage issue form](https://github.com/lennney/ddg-kit/issues/new?template=provider-breakage.yml)
+for a reproducible provider or parser change. Use the
+[compatibility request issue form](https://github.com/lennney/ddg-kit/issues/new?template=compatibility-request.yml)
+before proposing Images, Videos, autocomplete, VQD helpers, spice endpoints,
+or another new public surface. The [support and compatibility guide](docs/SUPPORT.md)
+defines the evidence levels and safe reporting rules.
+
+Read [GOVERNANCE.md](GOVERNANCE.md) before describing a local canary or merged
+downstream migration as adoption.
+
 ## Proposal first
 
 Open an issue or design proposal before changing:
