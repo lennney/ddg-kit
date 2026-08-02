@@ -151,6 +151,10 @@ try {
   );
   await cp(fixtureRoot, consumerRoot, { recursive: true });
   await rename(join(consumerRoot, "alias-types.ts.fixture"), join(consumerRoot, "alias-types.ts"));
+  await rename(
+    join(consumerRoot, "node16-commonjs", "index.ts.fixture"),
+    join(consumerRoot, "node16-commonjs", "index.ts"),
+  );
 
   runNpm(
     [
@@ -194,6 +198,15 @@ try {
       "alias-types.ts",
     ],
     consumerRoot,
+  );
+
+  runNode(
+    [
+      join(repositoryRoot, "node_modules", "typescript", "bin", "tsc"),
+      "--project",
+      "tsconfig.json",
+    ],
+    join(consumerRoot, "node16-commonjs"),
   );
 } finally {
   await registry?.close();
