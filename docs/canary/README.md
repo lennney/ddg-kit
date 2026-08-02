@@ -14,6 +14,7 @@ uncertainty.
 - [`@ericthered926/duckduckgo-mcp-server`](2026-07-31-ericthered-mcp-server.md)
 - [`duckduckgo-mcp-server`](2026-07-31-zhsama-mcp-server.md)
 - [`@devs30/local-deep-researcher`](2026-07-31-devs30-local-deep-researcher.md)
+- [No-source npm alias across three downstream consumers](2026-08-02-no-source-alias.md)
 
 The reports show which local migration checks passed and which limits remain.
 

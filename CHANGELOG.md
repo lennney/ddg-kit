@@ -8,6 +8,8 @@ not mean that npm or a public repository contains the package.
 ### Documentation
 
 - Record the `0.1.0` publication evidence and the first downstream PR.
+- Record no-source npm alias verification across three downstream consumers,
+  including one direct News E2E pass and the remaining Web limits.
 
 ## 0.1.0 - 2026-07-29
 

@@ -37,6 +37,7 @@ continuous DuckDuckGo availability or a service-level agreement.
 | Default namespace import | Frozen default namespace | Supported with mapping | Contains the P0 exports only |
 | Dynamic ESM import | Package exports | Supported with mapping | The supported Web/News exports are covered by packed ESM fixtures |
 | CommonJS `require` | Conditional package export | Supported with mapping | The supported Web/News exports are covered by packed CommonJS fixtures |
+| npm alias under the legacy dependency name | `"duck-duck-scrape": "npm:ddg-kit@0.1.0"` | Supported with restriction | Keeps source imports unchanged for P0-only consumers; npm and pnpm downstream canaries passed module resolution and compilation |
 | Node.js runtime | Node.js `>=18.17` | Supported | Node 18, 20, and 22 packed matrix recorded |
 
 ### Options, results, and errors
@@ -108,6 +109,10 @@ rollback path.
   initialize handshake
 - local `@devs30/local-deep-researcher` typecheck, 186 tests, ESM/DTS build,
   and source/test ESLint
+- no-source alias installation and compilation in three downstream consumers
+- one direct News E2E pass through the Eric MCP server with 3 mapped results
+- one downstream Web E2E pass through the `local-deep-researcher` fallback
+  chain; the returning backend was not isolated
 
 All default tests are offline. Provider fixtures are synthetic and frozen in
 the repository.
