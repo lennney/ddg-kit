@@ -1,0 +1,30 @@
+import legacyDefault, {
+  SafeSearchType,
+  SearchTimeType,
+  createDdgClient,
+  search,
+  searchNews,
+} from "duck-duck-scrape";
+import type {
+  DdgClient,
+  NewsSearchOptions,
+  NewsSearchResults,
+  RequestOptions,
+  SearchOptions,
+  SearchResults,
+} from "duck-duck-scrape";
+
+const options: SearchOptions = {
+  safeSearch: SafeSearchType.MODERATE,
+  time: SearchTimeType.WEEK,
+};
+const request: RequestOptions = { proxy: false, timeoutMs: 5_000 };
+const newsOptions: NewsSearchOptions = { maxResults: 3 };
+const client: DdgClient = createDdgClient();
+
+const web: Promise<SearchResults> = search("query", options, request);
+const news: Promise<NewsSearchResults> = searchNews("query", newsOptions);
+void legacyDefault.search("query");
+void client.search("query");
+void web;
+void news;
