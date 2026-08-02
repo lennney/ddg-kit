@@ -42,6 +42,20 @@ packed-tarball fixtures.
 If the consumer uses more than Web and News, keep `duck-duck-scrape` beside
 `ddg-kit` until every required surface has an accepted compatibility design.
 
+## No-source migration with an npm alias
+
+If the consumer uses only the P0 Web/News exports, it can keep its existing
+`duck-duck-scrape` import paths and alias the dependency to `ddg-kit`:
+
+```powershell
+npm install duck-duck-scrape@npm:ddg-kit@0.1.0
+```
+
+This changes the dependency and lockfile. It does not change source imports.
+It still requires the consumer's existing tests to pass. The alias does not
+restore Images, Videos, autocomplete, public VQD helpers, or arbitrary Needle
+request options. Keep the legacy package for those surfaces.
+
 ## Runtime requirement
 
 `ddg-kit` requires Node.js 18.17 or newer. Verify the consumer on its supported

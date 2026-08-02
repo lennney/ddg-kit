@@ -1,6 +1,6 @@
 # Downstream migration tracker
 
-Last verified: 2026-07-31 (GitHub, npm, and open-PR recheck)
+Last verified: 2026-08-02 (GitHub, npm, and open-PR recheck)
 
 This is the local event log for downstream compatibility work. It separates
 local canary evidence, maintainer-reviewed adoption, live provider evidence,
@@ -33,15 +33,15 @@ test. Do not use this table as a download or adoption counter.
 | [`one-search-mcp`](https://github.com/yokingma/one-search-mcp) | Web | Local canary passed | [PR #14](https://github.com/yokingma/one-search-mcp/pull/14) closed without merge 2026-07-31 | `LIVE_BLOCKED`: DuckDuckGo challenge | Build maintenance history and independent evidence before revisiting |
 | [`web3-research-mcp`](https://github.com/aaronjmars/web3-research-mcp) | Web + News; Images/Videos remain separate | PR build passed; no live request | [PR #46](https://github.com/aaronjmars/web3-research-mcp/pull/46) closed without merge 2026-07-29 | `NOT_RUN` | Do not resubmit; first address new-package trust, live evidence, and independent adoption |
 | [`n8n-nodes-duckduckgo`](https://github.com/samnodehi/n8n-nodes-duckduckgo) | Web + News; Images/Videos remain separate | PR tests, build, and lint passed | [PR #34](https://github.com/samnodehi/n8n-nodes-duckduckgo/pull/34) closed without merge 2026-07-31 | `NOT_RUN` | Do not resubmit; establish a longer maintenance track and a concrete benefit |
-| [`beeai-framework`](https://github.com/i-am-bee/beeai-framework) | Web | Local canary; focused tests and bundles passed | No migration PR | `LIVE_INCONCLUSIVE`: `DdgError` with `UNKNOWN` code | Repeat one controlled live query later; resolve the DTS and failure-classification gaps |
+| [`beeai-framework`](https://github.com/i-am-bee/beeai-framework) | Web | Local canary; focused tests and bundles passed | [PR #1572](https://github.com/i-am-bee/beeai-framework/pull/1572) open; no maintainer review | `LIVE_INCONCLUSIVE`: `DdgError` with `UNKNOWN` code | Wait for maintainer review; keep the Needle-to-RequestOptions and TLS-option changes explicit |
 | [`@ericthered926/duckduckgo-mcp-server`](https://github.com/ericthered926/duckduckgo-mcp-server) | Web + News | Canary verified; MCP init/tools passed | [PR #2](https://github.com/ericthered926/duckduckgo-mcp-server/pull/2) open at `8f7af55`; no checks or review; [live note](https://github.com/ericthered926/duckduckgo-mcp-server/pull/2#issuecomment-5141132244) | `LIVE_BLOCKED`: Web challenge; News cooldown | Wait for maintainer review; do not retry automatically |
 | [`duckduckgo-mcp-server`](https://github.com/zhsama/duckduckgo-mcp-server) | Web | Canary verified; no automated test suite; MCP init/tools passed | [PR #7](https://github.com/zhsama/duckduckgo-mcp-server/pull/7) open at `0d79d57`; no checks or review; [live note](https://github.com/zhsama/duckduckgo-mcp-server/pull/7#issuecomment-5141132588) | `LIVE_BLOCKED`: Web challenge | Wait for maintainer review; keep build portability limit visible |
 | `n8n-nodes-duckduckgo` (hapheus) | Web + News + media | Historical census record | Repository archived | `NOT_RUN` | Exclude from outreach |
 
 ## Current next queue
 
-There are three open migration PRs: Eric #2, Zhsama #7, and
-`local-deep-researcher` #1. Do not open a fourth downstream migration PR until
+There are four open migration PRs: BeeAI #1572, Eric #2, Zhsama #7, and
+`local-deep-researcher` #1. Do not open a fifth downstream migration PR until
 one of these is merged, rejected with new information, or requests changes.
 
 The controlled live E2E run for each open PR is now complete. Eric and Zhsama

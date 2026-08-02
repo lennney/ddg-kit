@@ -14,7 +14,7 @@ gate, see the [downstream migration tracker](DOWNSTREAM_TRACKER.md).
 | [one-search-mcp](https://github.com/yokingma/one-search-mcp) | Web | Local canary; [PR #14](https://github.com/yokingma/one-search-mcp/pull/14) | Closed without merge |
 | [web3-research-mcp](https://github.com/aaronjmars/web3-research-mcp) | Web and News | [PR #46](https://github.com/aaronjmars/web3-research-mcp/pull/46) | Closed without merge |
 | [n8n-nodes-duckduckgo](https://github.com/samnodehi/n8n-nodes-duckduckgo) | Web and News | [PR #34](https://github.com/samnodehi/n8n-nodes-duckduckgo/pull/34) | Closed without merge |
-| [beeai-framework](https://github.com/i-am-bee/beeai-framework) | Web | Local canary only | No migration PR recorded |
+| [beeai-framework](https://github.com/i-am-bee/beeai-framework) | Web | Local canary; [PR #1572](https://github.com/i-am-bee/beeai-framework/pull/1572) | PR open; no maintainer acceptance |
 | [@ericthered926/duckduckgo-mcp-server](https://github.com/ericthered926/duckduckgo-mcp-server) | Web and News | [Local canary](canary/2026-07-31-ericthered-mcp-server.md); [PR #2](https://github.com/ericthered926/duckduckgo-mcp-server/pull/2) | PR open; live blocked; no checks reported |
 | [duckduckgo-mcp-server](https://github.com/zhsama/duckduckgo-mcp-server) | Web | [Local canary](canary/2026-07-31-zhsama-mcp-server.md); [PR #7](https://github.com/zhsama/duckduckgo-mcp-server/pull/7) | PR open; live blocked; no checks reported |
 | [@devs30/local-deep-researcher](https://github.com/devs-30/local-deep-researcher) | Web | [Local canary](canary/2026-07-31-devs30-local-deep-researcher.md); [PR #1](https://github.com/devs-30/local-deep-researcher/pull/1) | PR open; live fallback result; no checks reported |
@@ -36,11 +36,12 @@ The first three local anchors now cover distinct consumer shapes:
 2. a small Web-only consumer with a portable startup check; and
 3. a tested Node 20 application with multiple provider fallbacks.
 
-The live E2E gate is now complete for the three open migration PRs. Eric and
-Zhsama returned structured provider challenges; local-deep-researcher returned
-mapped results through its fallback chain, without isolating the first
-`ddg-kit` backend. Do not open another external pull request until one of the
-three is merged, rejected with new information, or requests changes. A
+The live E2E gate is recorded for the three original open migration PRs. Eric
+and Zhsama returned structured provider challenges; local-deep-researcher
+returned mapped results through its fallback chain, without isolating the first
+`ddg-kit` backend. BeeAI #1572 has no new live result in this index. Do not open
+another external pull request until one of the four is merged, rejected with
+new information, or requests changes. A
 P1-only consumer such as `web3-research-mcp` remains blocked until Images and
 Videos have an accepted compatibility design.
 

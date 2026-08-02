@@ -213,8 +213,8 @@ OpenCandle #145 与 intercept-mcp #6 已合入，其他迁移 PR 仍待维护者
    [PR #145](https://github.com/Kahtaf/OpenCandle/pull/145) 与
    `intercept-mcp` [PR #6](https://github.com/bighippoman/intercept-mcp/pull/6)
    已合入
-7. 进行中：BeeAI 和其他下游 canary；`one-search-mcp` PR #14 已于
-   2026-07-31 关闭且未合入
+7. 进行中：BeeAI PR #1572 与其他下游 canary；`one-search-mcp` PR #14
+   已于 2026-07-31 关闭且未合入
 
 远程建仓、push、npm 发布、fork、PR、issue 和外部联系分别授权。
 
