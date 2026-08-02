@@ -15,9 +15,9 @@ gate, see the [downstream migration tracker](DOWNSTREAM_TRACKER.md).
 | [web3-research-mcp](https://github.com/aaronjmars/web3-research-mcp) | Web and News | [PR #46](https://github.com/aaronjmars/web3-research-mcp/pull/46) | Closed without merge |
 | [n8n-nodes-duckduckgo](https://github.com/samnodehi/n8n-nodes-duckduckgo) | Web and News | [PR #34](https://github.com/samnodehi/n8n-nodes-duckduckgo/pull/34) | Closed without merge |
 | [beeai-framework](https://github.com/i-am-bee/beeai-framework) | Web | Local canary; [PR #1572](https://github.com/i-am-bee/beeai-framework/pull/1572) | PR open; no maintainer acceptance |
-| [@ericthered926/duckduckgo-mcp-server](https://github.com/ericthered926/duckduckgo-mcp-server) | Web and News | [Local canary](canary/2026-07-31-ericthered-mcp-server.md); [PR #2](https://github.com/ericthered926/duckduckgo-mcp-server/pull/2) | PR open; live blocked; no checks reported |
-| [duckduckgo-mcp-server](https://github.com/zhsama/duckduckgo-mcp-server) | Web | [Local canary](canary/2026-07-31-zhsama-mcp-server.md); [PR #7](https://github.com/zhsama/duckduckgo-mcp-server/pull/7) | PR open; live blocked; no checks reported |
-| [@devs30/local-deep-researcher](https://github.com/devs-30/local-deep-researcher) | Web | [Local canary](canary/2026-07-31-devs30-local-deep-researcher.md); [PR #1](https://github.com/devs-30/local-deep-researcher/pull/1) | PR open; live fallback result; no checks reported |
+| [@ericthered926/duckduckgo-mcp-server](https://github.com/ericthered926/duckduckgo-mcp-server) | Web and News | [Migration canary](canary/2026-07-31-ericthered-mcp-server.md); [alias E2E](canary/2026-08-02-no-source-alias.md); [PR #2](https://github.com/ericthered926/duckduckgo-mcp-server/pull/2) | PR open; alias News passed; alias Web blocked; no maintainer checks |
+| [duckduckgo-mcp-server](https://github.com/zhsama/duckduckgo-mcp-server) | Web | [Migration canary](canary/2026-07-31-zhsama-mcp-server.md); [alias E2E](canary/2026-08-02-no-source-alias.md); [PR #7](https://github.com/zhsama/duckduckgo-mcp-server/pull/7) | PR open; alias Web blocked; no maintainer checks |
+| [@devs30/local-deep-researcher](https://github.com/devs-30/local-deep-researcher) | Web | [Migration canary](canary/2026-07-31-devs30-local-deep-researcher.md); [alias E2E](canary/2026-08-02-no-source-alias.md); [PR #1](https://github.com/devs-30/local-deep-researcher/pull/1) | PR open; alias path returned fallback results; no maintainer checks |
 
 The local canary reports are under [docs/canary](canary/README.md). They record
 the tested commit, package version, checks, live classification, and remaining
@@ -44,6 +44,12 @@ another external pull request until one of the four is merged, rejected with
 new information, or requests changes. A
 P1-only consumer such as `web3-research-mcp` remains blocked until Images and
 Videos have an accepted compatibility design.
+
+A later no-source alias canary kept the legacy imports in all three consumers.
+Eric's News MCP path returned 3 results. Both direct Web MCP paths returned
+provider challenges, and local-deep-researcher's Web path returned 3 results
+through an unisolated fallback chain. These results validate the alias adoption
+mechanism. They do not establish broad Web availability.
 
 Use a local canary before proposing an external pull request. Do not open
 mechanical migrations across every dependent. A useful anchor must produce
